@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -75,31 +74,31 @@ void main() {
   });
 
   group('SharingAuthService', () {
-    test(
-      'generates 6-char code, issues tokens, and revokes on password change',
-      () {
-        final auth = SharingAuthService(random: Random(42));
-        expect(auth.activePassword.length, 6);
-        expect(auth.isCustomPassword, isFalse);
+    test('stays locked until a password is set and revokes on change', () {
+      final auth = SharingAuthService();
+      expect(auth.hasPassword, isFalse);
+      expect(auth.authenticate(''), isNull);
+      expect(auth.authenticate('anything'), isNull);
 
-        expect(auth.authenticate('WRONG1'), isNull);
-        final token = auth.authenticate(auth.activePassword);
-        expect(token, isNotNull);
-        expect(auth.isValidToken(token), isTrue);
+      auth.setPassword('desk99');
+      expect(auth.hasPassword, isTrue);
+      expect(auth.password, 'desk99');
+      expect(auth.authenticate('WRONG1'), isNull);
 
-        auth.setCustomPassword('desk99');
-        expect(auth.isCustomPassword, isTrue);
-        expect(auth.isValidToken(token), isFalse);
+      final token = auth.authenticate('desk99');
+      expect(token, isNotNull);
+      expect(auth.isValidToken(token), isTrue);
 
-        final customToken = auth.authenticate('desk99');
-        expect(auth.isValidToken(customToken), isTrue);
+      auth.setPassword('desk100');
+      expect(auth.isValidToken(token), isFalse);
+      final nextToken = auth.authenticate('desk100');
+      expect(auth.isValidToken(nextToken), isTrue);
 
-        final regenerated = auth.regeneratePassword();
-        expect(regenerated.length, 6);
-        expect(auth.isCustomPassword, isFalse);
-        expect(auth.isValidToken(customToken), isFalse);
-      },
-    );
+      auth.setPassword(null);
+      expect(auth.hasPassword, isFalse);
+      expect(auth.isValidToken(nextToken), isFalse);
+      expect(auth.authenticate('desk100'), isNull);
+    });
   });
 
   group('SharingService filesystem CRUD & stream upload', () {
@@ -247,6 +246,30 @@ void main() {
       expect(await Directory(defaultDir).exists(), isTrue);
       expect(container.read(sharingProvider).hasPermission, isTrue);
       expect(container.read(sharingProvider).activeRootPath, tempBase.path);
+    });
+
+    test('requires six characters and persists a valid password', () async {
+      final repo = _InMemorySettingsRepo(const AppSettingsConfig());
+      final container = ProviderContainer(
+        overrides: [
+          settingsRepositoryProvider.overrideWithValue(repo),
+          sharingGatewayProvider.overrideWithValue(
+            FakeSharingGateway(allFilesAccessGranted: false),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      container.read(sharingProvider);
+      await Future<void>.delayed(Duration.zero);
+
+      final notifier = container.read(sharingProvider.notifier);
+      expect(notifier.setPassword('short'), isFalse);
+      expect(container.read(sharingProvider).hasPassword, isFalse);
+
+      expect(notifier.setPassword('desk99'), isTrue);
+      expect(container.read(sharingProvider).hasPassword, isTrue);
+      expect(repo.config.sharingPassword, 'desk99');
     });
   });
 }

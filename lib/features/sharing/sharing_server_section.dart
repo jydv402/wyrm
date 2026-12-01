@@ -17,7 +17,7 @@ class SharingServerSection implements ServerSection {
   /// Canonical snapshot key owned by this section.
   static const String sectionKey = 'sharing';
 
-  /// Authenticator managing the 6-char/custom password and session tokens.
+  /// Authenticator managing the user-set password and session tokens.
   final SharingAuthService auth;
 
   /// Filesystem engine performing safe path-guarded I/O.
@@ -73,6 +73,12 @@ class SharingServerSection implements ServerSection {
   };
 
   Future<Response> _handleAuth(Request request) async {
+    if (!auth.hasPassword) {
+      return jsonError(
+        'Sharing is locked. Set a password on the tablet first.',
+        statusCode: 401,
+      );
+    }
     try {
       final body = await readJsonBody(request);
       final password = (body['password'] as String? ?? '').trim();

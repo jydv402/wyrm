@@ -13,8 +13,9 @@ import 'package:wyrm_desk/services/clock_provider.dart';
 
 /// App-scope authenticator for LAN file sharing.
 final sharingAuthServiceProvider = Provider<SharingAuthService>((ref) {
-  final customPassword = ref.read(appSettingsProvider).sharingCustomPassword;
-  return SharingAuthService(initialCustomPassword: customPassword);
+  return SharingAuthService(
+    password: ref.read(appSettingsProvider).sharingPassword,
+  );
 });
 
 /// Stateless local filesystem service for `@sharing/`.
@@ -33,14 +34,13 @@ class SharingNotifier extends Notifier<SharingState> {
   SharingState build() {
     final settings = ref.read(appSettingsProvider);
     final auth = ref.read(sharingAuthServiceProvider);
-    auth.setCustomPassword(settings.sharingCustomPassword);
+    auth.setPassword(settings.sharingPassword);
 
     ref.listen<AppSettingsConfig>(appSettingsProvider, (previous, next) {
-      if (previous?.sharingCustomPassword != next.sharingCustomPassword) {
-        _auth.setCustomPassword(next.sharingCustomPassword);
+      if (previous?.sharingPassword != next.sharingPassword) {
+        _auth.setPassword(next.sharingPassword);
         state = state.copyWith(
-          passwordDisplay: _auth.activePassword,
-          isCustomPassword: _auth.isCustomPassword,
+          password: _auth.password,
           revision: state.revision + 1,
         );
       }
@@ -71,8 +71,7 @@ class SharingNotifier extends Notifier<SharingState> {
     return SharingState(
       activeRootPath: _resolveRootPath(settings),
       isLoading: true,
-      passwordDisplay: auth.activePassword,
-      isCustomPassword: auth.isCustomPassword,
+      password: auth.password,
     );
   }
 
@@ -243,33 +242,26 @@ class SharingNotifier extends Notifier<SharingState> {
     return _gateway.openFile(resolved, mimeType: entry.mimeType);
   }
 
-  /// Generates a fresh 6-character code, clears any custom password, and revokes
-  /// all active Web Remote / QR tokens.
-  void regeneratePassword() {
-    final nextCode = _auth.regeneratePassword();
-    ref.read(appSettingsProvider.notifier).setSharingCustomPassword(null);
+  /// Sets the fixed sharing password and revokes all active Web Remote / QR
+  /// tokens. Returns `false` when [password] is shorter than
+  /// [SharingAuthService.minPasswordLength].
+  bool setPassword(String? password) {
+    final trimmed = password?.trim() ?? '';
+    if (trimmed.length < SharingAuthService.minPasswordLength) return false;
+    _auth.setPassword(trimmed);
+    ref.read(appSettingsProvider.notifier).setSharingPassword(trimmed);
     state = state.copyWith(
-      passwordDisplay: nextCode,
-      isCustomPassword: false,
+      password: _auth.password,
       revision: state.revision + 1,
     );
-  }
-
-  /// Sets a custom password (or clears back to auto-generated when empty/null).
-  void setCustomPassword(String? password) {
-    final trimmed = password?.trim();
-    _auth.setCustomPassword(trimmed);
-    ref.read(appSettingsProvider.notifier).setSharingCustomPassword(trimmed);
-    state = state.copyWith(
-      passwordDisplay: _auth.activePassword,
-      isCustomPassword: _auth.isCustomPassword,
-      revision: state.revision + 1,
-    );
+    return true;
   }
 
   /// Issues a valid session token for one-tap tablet-generated QR file links.
   String issueShareToken() {
-    return _auth.authenticate(_auth.activePassword) ?? '';
+    final password = _auth.password;
+    if (password.isEmpty) return '';
+    return _auth.authenticate(password) ?? '';
   }
 
   /// Called by [SharingServerSection] after remote HTTP mutations so the

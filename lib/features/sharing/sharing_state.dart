@@ -33,11 +33,8 @@ class SharingState {
   /// connected Web Remote clients know when to re-fetch `GET /api/sharing/files`.
   final int revision;
 
-  /// Active sharing password displayed on the Tablet UI and in Settings.
-  final String passwordDisplay;
-
-  /// Whether [passwordDisplay] is user-defined rather than auto-generated.
-  final bool isCustomPassword;
+  /// User-defined sharing password (`''` while sharing is locked).
+  final String password;
 
   /// Creates an immutable [SharingState].
   const SharingState({
@@ -50,9 +47,11 @@ class SharingState {
     this.isLoading = false,
     this.errorMessage,
     this.revision = 0,
-    this.passwordDisplay = '',
-    this.isCustomPassword = false,
+    this.password = '',
   });
+
+  /// Whether a sharing password has been configured.
+  bool get hasPassword => password.isNotEmpty;
 
   /// Total byte size of files in the current directory listing (derived).
   int get totalBytes {
@@ -84,8 +83,7 @@ class SharingState {
     String? errorMessage,
     bool clearError = false,
     int? revision,
-    String? passwordDisplay,
-    bool? isCustomPassword,
+    String? password,
   }) {
     return SharingState(
       hasPermission: hasPermission ?? this.hasPermission,
@@ -97,8 +95,7 @@ class SharingState {
       isLoading: isLoading ?? this.isLoading,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       revision: revision ?? this.revision,
-      passwordDisplay: passwordDisplay ?? this.passwordDisplay,
-      isCustomPassword: isCustomPassword ?? this.isCustomPassword,
+      password: password ?? this.password,
     );
   }
 
@@ -115,8 +112,7 @@ class SharingState {
           isLoading == other.isLoading &&
           errorMessage == other.errorMessage &&
           revision == other.revision &&
-          passwordDisplay == other.passwordDisplay &&
-          isCustomPassword == other.isCustomPassword;
+          password == other.password;
 
   @override
   int get hashCode => Object.hash(
@@ -129,7 +125,6 @@ class SharingState {
     isLoading,
     errorMessage,
     revision,
-    passwordDisplay,
-    isCustomPassword,
+    password,
   );
 }

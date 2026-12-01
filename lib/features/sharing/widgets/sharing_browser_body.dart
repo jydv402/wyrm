@@ -8,6 +8,7 @@ import 'package:wyrm_desk/features/sharing/widgets/sharing_breadcrumb_bar.dart';
 import 'package:wyrm_desk/features/sharing/widgets/sharing_delete_dialog.dart';
 import 'package:wyrm_desk/features/sharing/widgets/sharing_file_tile.dart';
 import 'package:wyrm_desk/features/sharing/widgets/sharing_move_dialog.dart';
+import 'package:wyrm_desk/features/sharing/widgets/sharing_password_gate.dart';
 import 'package:wyrm_desk/features/sharing/widgets/sharing_permission_gate.dart';
 import 'package:wyrm_desk/features/sharing/widgets/sharing_qr_dialog.dart';
 import 'package:wyrm_desk/features/sharing/widgets/sharing_text_prompt_dialog.dart';
@@ -24,12 +25,13 @@ class SharingBrowserBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final hasPermission = ref.watch(
-      sharingProvider.select((s) => s.hasPermission),
+    final status = ref.watch(
+      sharingProvider.select(
+        (s) => (hasPermission: s.hasPermission, hasPassword: s.hasPassword),
+      ),
     );
-    if (!hasPermission) {
-      return const SharingPermissionGate();
-    }
+    if (!status.hasPermission) return const SharingPermissionGate();
+    if (!status.hasPassword) return const SharingPasswordGate();
 
     final browserState = ref.watch(
       sharingProvider.select(
@@ -38,7 +40,7 @@ class SharingBrowserBody extends ConsumerWidget {
           entries: s.entries,
           isLoading: s.isLoading,
           errorMessage: s.errorMessage,
-          password: s.passwordDisplay,
+          password: s.password,
         ),
       ),
     );
@@ -111,6 +113,7 @@ class SharingBrowserBody extends ConsumerWidget {
         await notifier.openEntry(entry);
       case SharingEntryAction.shareQr:
         final token = notifier.issueShareToken();
+        if (token.isEmpty) return;
         final encodedPath = Uri.encodeComponent(entry.relativePath);
         final downloadUrl =
             '$baseUrl/api/sharing/download?path=$encodedPath&token=$token';

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wyrm_desk/features/network/network_info.dart';
 import 'package:wyrm_desk/features/sharing/sharing_mime.dart';
 import 'package:wyrm_desk/features/sharing/sharing_notifier.dart';
+import 'package:wyrm_desk/features/sharing/widgets/sharing_password_gate.dart';
 import 'package:wyrm_desk/features/sharing/widgets/sharing_permission_gate.dart';
 import 'package:wyrm_desk/features/sharing/widgets/sharing_qr_dialog.dart';
 import 'package:wyrm_desk/server/server_provider.dart';
@@ -18,11 +19,16 @@ class SharingSmallBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final hasPermission = ref.watch(
-      sharingProvider.select((s) => s.hasPermission),
+    final status = ref.watch(
+      sharingProvider.select(
+        (s) => (hasPermission: s.hasPermission, hasPassword: s.hasPassword),
+      ),
     );
-    if (!hasPermission) {
+    if (!status.hasPermission) {
       return const SharingPermissionGate(isCompact: true);
+    }
+    if (!status.hasPassword) {
+      return const SharingPasswordGate(isCompact: true);
     }
 
     final summary = ref.watch(
@@ -31,7 +37,7 @@ class SharingSmallBody extends ConsumerWidget {
           files: s.fileCount,
           folders: s.folderCount,
           bytes: s.totalBytes,
-          password: s.passwordDisplay,
+          password: s.password,
           errorMessage: s.errorMessage,
         ),
       ),
@@ -65,7 +71,8 @@ class SharingSmallBody extends ConsumerWidget {
                 ),
               ),
               Text(
-                summary.errorMessage ?? SharingMime.formatByteSize(summary.bytes),
+                summary.errorMessage ??
+                    SharingMime.formatByteSize(summary.bytes),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

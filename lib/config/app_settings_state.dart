@@ -38,9 +38,9 @@ class AppSettingsConfig {
   /// scoping strictly to [sharingRootPath].
   final bool sharingAllowDeviceBrowse;
 
-  /// Optional user-defined sharing password; when `null`, a 6-char code is
-  /// auto-generated on startup.
-  final String? sharingCustomPassword;
+  /// User-defined sharing password; `null` keeps LAN sharing locked until the
+  /// user sets one on the tablet.
+  final String? sharingPassword;
 
   const AppSettingsConfig({
     this.is24HourFormat = false,
@@ -52,7 +52,7 @@ class AppSettingsConfig {
     this.maxTextScaleFactor = 1.15,
     this.sharingRootPath = defaultSharingRootPath,
     this.sharingAllowDeviceBrowse = false,
-    this.sharingCustomPassword,
+    this.sharingPassword,
   });
 
   /// Returns a copy of the configuration with specified overrides.
@@ -66,8 +66,8 @@ class AppSettingsConfig {
     double? maxTextScaleFactor,
     String? sharingRootPath,
     bool? sharingAllowDeviceBrowse,
-    String? sharingCustomPassword,
-    bool clearSharingCustomPassword = false,
+    String? sharingPassword,
+    bool clearSharingPassword = false,
   }) {
     return AppSettingsConfig(
       is24HourFormat: is24HourFormat ?? this.is24HourFormat,
@@ -81,9 +81,9 @@ class AppSettingsConfig {
       sharingRootPath: sharingRootPath ?? this.sharingRootPath,
       sharingAllowDeviceBrowse:
           sharingAllowDeviceBrowse ?? this.sharingAllowDeviceBrowse,
-      sharingCustomPassword: clearSharingCustomPassword
+      sharingPassword: clearSharingPassword
           ? null
-          : (sharingCustomPassword ?? this.sharingCustomPassword),
+          : (sharingPassword ?? this.sharingPassword),
     );
   }
 
@@ -99,15 +99,16 @@ class AppSettingsConfig {
       'max_text_scale_factor': maxTextScaleFactor,
       'sharing_root_path': sharingRootPath,
       'sharing_allow_device_browse': sharingAllowDeviceBrowse,
-      if (sharingCustomPassword != null)
-        'sharing_custom_password': sharingCustomPassword,
+      if (sharingPassword != null) 'sharing_password': sharingPassword,
     };
   }
 
   /// Deserializes settings configuration from a JSON map.
   factory AppSettingsConfig.fromJson(Map<String, dynamic> json) {
     final rawSharingRoot = json['sharing_root_path'] as String?;
-    final rawSharingPassword = json['sharing_custom_password'] as String?;
+    final rawSharingPassword =
+        (json['sharing_password'] ?? json['sharing_custom_password'])
+            as String?;
     return AppSettingsConfig(
       is24HourFormat: json['is_24_hour_format'] as bool? ?? false,
       cardFontSize: (json['card_font_size'] as num?)?.toDouble() ?? 14.0,
@@ -125,7 +126,7 @@ class AppSettingsConfig {
           : defaultSharingRootPath,
       sharingAllowDeviceBrowse:
           json['sharing_allow_device_browse'] as bool? ?? false,
-      sharingCustomPassword:
+      sharingPassword:
           (rawSharingPassword != null && rawSharingPassword.trim().isNotEmpty)
           ? rawSharingPassword.trim()
           : null,
@@ -228,12 +229,12 @@ class AppSettingsNotifier extends Notifier<AppSettingsConfig> {
     _repository.saveSettings(updated);
   }
 
-  /// Sets a custom sharing password, or clears it back to auto-generated when empty/null.
-  void setSharingCustomPassword(String? password) {
+  /// Sets the fixed sharing password, or clears it when empty/null.
+  void setSharingPassword(String? password) {
     final trimmed = password?.trim();
     final updated = (trimmed == null || trimmed.isEmpty)
-        ? state.copyWith(clearSharingCustomPassword: true)
-        : state.copyWith(sharingCustomPassword: trimmed);
+        ? state.copyWith(clearSharingPassword: true)
+        : state.copyWith(sharingPassword: trimmed);
     state = updated;
     _repository.saveSettings(updated);
   }

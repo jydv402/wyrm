@@ -4,7 +4,7 @@ import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
 import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
 
 /// Reusable single-line text prompt dialog for folder creation, renaming,
-/// root path editing, and custom password configuration.
+/// root path editing, and sharing password configuration.
 class SharingTextPromptDialog extends StatefulWidget {
   /// Dialog heading.
   final String title;
@@ -18,8 +18,8 @@ class SharingTextPromptDialog extends StatefulWidget {
   /// Initial value pre-populated in the text field.
   final String initialValue;
 
-  /// Whether empty input is allowed (e.g. clearing a custom password).
-  final bool allowEmpty;
+  /// Minimum number of trimmed characters accepted (`0` = no floor).
+  final int minLength;
 
   /// Creates a [SharingTextPromptDialog].
   const SharingTextPromptDialog({
@@ -28,7 +28,7 @@ class SharingTextPromptDialog extends StatefulWidget {
     required this.hintText,
     required this.confirmLabel,
     this.initialValue = '',
-    this.allowEmpty = false,
+    this.minLength = 0,
   });
 
   /// Prompts the user for a single string and returns `null` when cancelled.
@@ -38,7 +38,7 @@ class SharingTextPromptDialog extends StatefulWidget {
     required String hintText,
     required String confirmLabel,
     String initialValue = '',
-    bool allowEmpty = false,
+    int minLength = 0,
   }) {
     return showDialog<String>(
       context: context,
@@ -48,7 +48,7 @@ class SharingTextPromptDialog extends StatefulWidget {
         hintText: hintText,
         confirmLabel: confirmLabel,
         initialValue: initialValue,
-        allowEmpty: allowEmpty,
+        minLength: minLength,
       ),
     );
   }
@@ -60,6 +60,7 @@ class SharingTextPromptDialog extends StatefulWidget {
 
 class _SharingTextPromptDialogState extends State<SharingTextPromptDialog> {
   late final TextEditingController _controller;
+  String? _errorText;
 
   @override
   void initState() {
@@ -75,7 +76,18 @@ class _SharingTextPromptDialogState extends State<SharingTextPromptDialog> {
 
   void _submit() {
     final trimmed = _controller.text.trim();
-    if (!widget.allowEmpty && trimmed.isEmpty) return;
+    final String? error;
+    if (trimmed.isEmpty) {
+      error = 'Enter a value.';
+    } else if (trimmed.length < widget.minLength) {
+      error = 'Use at least ${widget.minLength} characters.';
+    } else {
+      error = null;
+    }
+    if (error != null) {
+      setState(() => _errorText = error);
+      return;
+    }
     Navigator.of(context).pop(trimmed);
   }
 
@@ -113,6 +125,7 @@ class _SharingTextPromptDialogState extends State<SharingTextPromptDialog> {
                 decoration: InputDecoration(
                   hintText: widget.hintText,
                   hintStyle: const TextStyle(color: AppColors.textMuted),
+                  errorText: _errorText,
                   filled: true,
                   fillColor: AppColors.well,
                   contentPadding: const EdgeInsetsDirectional.symmetric(
@@ -135,6 +148,9 @@ class _SharingTextPromptDialogState extends State<SharingTextPromptDialog> {
                     ),
                   ),
                 ),
+                onChanged: (_) {
+                  if (_errorText != null) setState(() => _errorText = null);
+                },
                 onSubmitted: (_) => _submit(),
               ),
               Row(

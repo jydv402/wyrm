@@ -1946,7 +1946,7 @@
         </div>
         <form class="sharing-unlock__form" @submit.prevent="submit">
           <input v-model="password" type="password" autocomplete="off"
-                 placeholder="6-char code or custom password"
+                 placeholder="Enter the sharing password"
                  class="input sharing-unlock__input" />
           <ui-button variant="primary" icon="key" @click="submit" :disabled="busy">
             {{ busy ? 'Unlocking…' : 'Unlock' }}

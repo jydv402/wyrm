@@ -24,7 +24,9 @@ class SharingService {
       return const SharingSuccess<void>(null);
     } on FileSystemException catch (error) {
       return SharingError<void>(
-        SharingIoError(_formatFsError('Could not initialize folder', rootPath, error)),
+        SharingIoError(
+          _formatFsError('Could not initialize folder', rootPath, error),
+        ),
       );
     }
   }
@@ -417,7 +419,9 @@ class SharingService {
     FileSystemException error,
   ) {
     final os = error.osError;
-    final detail = os != null ? '${error.message} (${os.message})' : error.message;
+    final detail = os != null
+        ? '${error.message} (${os.message})'
+        : error.message;
     return '$prefix "$targetPath": $detail';
   }
 

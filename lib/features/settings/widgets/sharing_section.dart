@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wyrm_desk/config/app_settings_state.dart';
 import 'package:wyrm_desk/features/settings/widgets/setting_row.dart';
 import 'package:wyrm_desk/features/settings/widgets/settings_section_header.dart';
+import 'package:wyrm_desk/features/sharing/sharing_auth.dart';
 import 'package:wyrm_desk/features/sharing/sharing_notifier.dart';
 import 'package:wyrm_desk/features/sharing/widgets/sharing_text_prompt_dialog.dart';
 import 'package:wyrm_desk/theme/theme.dart';
@@ -23,8 +24,8 @@ class SharingSection extends ConsumerWidget {
       sharingProvider.select(
         (s) => (
           hasPermission: s.hasPermission,
-          password: s.passwordDisplay,
-          isCustomPassword: s.isCustomPassword,
+          hasPassword: s.hasPassword,
+          password: s.password,
         ),
       ),
     );
@@ -144,94 +145,109 @@ class SharingSection extends ConsumerWidget {
           SettingRow(
             icon: Icons.key_rounded,
             title: 'Sharing Password',
-            subtitle: sharingMeta.isCustomPassword
-                ? 'Custom password: ${sharingMeta.password}'
-                : 'Auto-generated 6-char code: ${sharingMeta.password}',
+            subtitle: sharingMeta.hasPassword
+                ? 'Password: ${sharingMeta.password}'
+                : 'Not set - Web Remote and QR links stay locked',
             trailing: Wrap(
               spacing: 8.0,
-              children: [
-                DuskGlassButton(
-                  onPressed: () {
-                    Clipboard.setData(
-                      ClipboardData(text: sharingMeta.password),
-                    );
-                    HapticFeedback.lightImpact();
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Sharing password copied'),
-                        duration: Duration(seconds: 2),
+              children: sharingMeta.hasPassword
+                  ? [
+                      DuskGlassButton(
+                        onPressed: () {
+                          Clipboard.setData(
+                            ClipboardData(text: sharingMeta.password),
+                          );
+                          HapticFeedback.lightImpact();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Sharing password copied'),
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                        height: 36.0,
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: 12.0,
+                        ),
+                        icon: const Icon(
+                          Icons.copy_rounded,
+                          size: 15.0,
+                          color: AppColors.glacierAccent,
+                        ),
+                        label: const Text(
+                          'Copy',
+                          style: TextStyle(
+                            color: AppColors.textPrimary,
+                            fontSize: 12.5,
+                          ),
+                        ),
                       ),
-                    );
-                  },
-                  height: 36.0,
-                  padding: const EdgeInsetsDirectional.symmetric(
-                    horizontal: 12.0,
-                  ),
-                  icon: const Icon(
-                    Icons.copy_rounded,
-                    size: 15.0,
-                    color: AppColors.glacierAccent,
-                  ),
-                  label: const Text(
-                    'Copy',
-                    style: TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 12.5,
-                    ),
-                  ),
-                ),
-                DuskGlassButton(
-                  onPressed: () {
-                    ref.read(sharingProvider.notifier).regeneratePassword();
-                  },
-                  height: 36.0,
-                  padding: const EdgeInsetsDirectional.symmetric(
-                    horizontal: 12.0,
-                  ),
-                  label: const Text(
-                    'New Code',
-                    style: TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 12.5,
-                    ),
-                  ),
-                ),
-                DuskGlassButton(
-                  onPressed: () async {
-                    final nextPassword = await SharingTextPromptDialog.show(
-                      context,
-                      title: 'Custom Sharing Password',
-                      hintText: 'Leave blank to use auto-generated 6-char code',
-                      confirmLabel: 'Apply',
-                      initialValue: sharingMeta.isCustomPassword
-                          ? sharingMeta.password
-                          : '',
-                      allowEmpty: true,
-                    );
-                    if (nextPassword == null) return;
-                    ref
-                        .read(sharingProvider.notifier)
-                        .setCustomPassword(nextPassword);
-                  },
-                  height: 36.0,
-                  padding: const EdgeInsetsDirectional.symmetric(
-                    horizontal: 12.0,
-                  ),
-                  label: const Text(
-                    'Set',
-                    style: TextStyle(
-                      color: AppColors.glacierAccent,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
+                      DuskGlassButton(
+                        onPressed: () => _promptPassword(
+                          context,
+                          ref,
+                          isChange: true,
+                          currentPassword: sharingMeta.password,
+                        ),
+                        height: 36.0,
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: 12.0,
+                        ),
+                        label: const Text(
+                          'Change',
+                          style: TextStyle(
+                            color: AppColors.glacierAccent,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ]
+                  : [
+                      DuskGlassButton(
+                        onPressed: () => _promptPassword(
+                          context,
+                          ref,
+                          isChange: false,
+                          currentPassword: '',
+                        ),
+                        height: 36.0,
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: 12.0,
+                        ),
+                        label: const Text(
+                          'Set Password',
+                          style: TextStyle(
+                            color: AppColors.glacierAccent,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
             ),
           ),
         ],
       ),
     );
+  }
+
+  Future<void> _promptPassword(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool isChange,
+    required String currentPassword,
+  }) async {
+    final nextPassword = await SharingTextPromptDialog.show(
+      context,
+      title: isChange ? 'Change Sharing Password' : 'Set Sharing Password',
+      hintText: 'At least ${SharingAuthService.minPasswordLength} characters',
+      confirmLabel: isChange ? 'Change' : 'Set',
+      initialValue: isChange ? currentPassword : '',
+      minLength: SharingAuthService.minPasswordLength,
+    );
+    if (nextPassword == null) return;
+    ref.read(sharingProvider.notifier).setPassword(nextPassword);
   }
 }
 

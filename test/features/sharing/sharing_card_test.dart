@@ -15,8 +15,12 @@ import 'package:wyrm_desk/server/web_server.dart';
 import 'package:wyrm_desk/theme/theme.dart';
 
 class _InMemorySettingsRepository implements SettingsRepository {
+  final AppSettingsConfig config;
+
+  const _InMemorySettingsRepository([this.config = const AppSettingsConfig()]);
+
   @override
-  Future<AppSettingsConfig> loadSettings() async => const AppSettingsConfig();
+  Future<AppSettingsConfig> loadSettings() async => config;
 
   @override
   Future<void> saveSettings(AppSettingsConfig next) async {}
@@ -45,11 +49,16 @@ void main() {
       required FakeSharingGateway gateway,
       required CardSize size,
       List<SharedFileEntry> entries = const <SharedFileEntry>[],
+      AppSettingsConfig settings = const AppSettingsConfig(
+        sharingPassword: 'tablet-pass',
+      ),
+      double width = 520,
+      double height = 520,
     }) {
       return ProviderScope(
         overrides: [
           settingsRepositoryProvider.overrideWithValue(
-            _InMemorySettingsRepository(),
+            _InMemorySettingsRepository(settings),
           ),
           sharingGatewayProvider.overrideWithValue(gateway),
           sharingServiceProvider.overrideWithValue(
@@ -64,8 +73,8 @@ void main() {
           theme: AppTheme.darkTheme,
           home: Scaffold(
             body: SizedBox(
-              width: 520,
-              height: 520,
+              width: width,
+              height: height,
               child: SharingCard(currentSize: size),
             ),
           ),
@@ -133,30 +142,12 @@ void main() {
         ];
 
         await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              settingsRepositoryProvider.overrideWithValue(
-                _InMemorySettingsRepository(),
-              ),
-              sharingGatewayProvider.overrideWithValue(gateway),
-              sharingServiceProvider.overrideWithValue(
-                _FakeSharingService(fakeEntries),
-              ),
-              localIpProvider.overrideWith((ref) async => '192.168.1.50'),
-              webServerProvider.overrideWithValue(
-                ShelfWebServer(sections: const []),
-              ),
-            ],
-            child: MaterialApp(
-              theme: AppTheme.darkTheme,
-              home: const Scaffold(
-                body: SizedBox(
-                  width: 595,
-                  height: 340,
-                  child: SharingCard(currentSize: CardSize.small),
-                ),
-              ),
-            ),
+          buildHarness(
+            gateway: gateway,
+            size: CardSize.small,
+            entries: fakeEntries,
+            width: 595,
+            height: 340,
           ),
         );
         await tester.pumpAndSettle();
@@ -169,5 +160,29 @@ void main() {
         );
       },
     );
+
+    testWidgets('requires a sharing password once access is granted', (
+      tester,
+    ) async {
+      final gateway = FakeSharingGateway(allFilesAccessGranted: true);
+      await tester.pumpWidget(
+        buildHarness(
+          gateway: gateway,
+          size: CardSize.small,
+          settings: const AppSettingsConfig(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Set a Sharing Password'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('sharing_set_password_button')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('sharing_small_qr_button')),
+        findsNothing,
+      );
+    });
   });
 }

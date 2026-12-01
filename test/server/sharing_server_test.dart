@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -19,7 +18,7 @@ void main() {
 
     setUp(() async {
       tempRoot = await Directory.systemTemp.createTemp('wyrm_sharing_srv_');
-      auth = SharingAuthService(random: Random(7));
+      auth = SharingAuthService(password: 'tablet-pass');
       revision = 0;
       hasPermission = true;
       server = ShelfWebServer(
@@ -74,10 +73,21 @@ void main() {
       },
     );
 
+    test('keeps sharing locked while no password is configured', () async {
+      auth.setPassword(null);
+
+      final res = await http.post(
+        url('/api/sharing/auth'),
+        body: jsonEncode(<String, String>{'password': ''}),
+      );
+      expect(res.statusCode, 401);
+      expect(res.body, contains('locked'));
+    });
+
     test('authenticates, streams upload, and serves full + Range 206 download', () async {
       final authRes = await http.post(
         url('/api/sharing/auth'),
-        body: jsonEncode(<String, String>{'password': auth.activePassword}),
+        body: jsonEncode(<String, String>{'password': auth.password}),
       );
       expect(authRes.statusCode, 200);
       final token =
