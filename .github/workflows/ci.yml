@@ -31,5 +31,8 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
+      - name: Web graph guard
+        run: dart run tool/check_web_graph.dart
+
       - name: Test baseline
         run: dart run tool/check_test_baseline.dart

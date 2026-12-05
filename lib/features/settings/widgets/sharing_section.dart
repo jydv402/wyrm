@@ -5,8 +5,8 @@ import 'package:wyrm/config/app_settings_state.dart';
 import 'package:wyrm/features/settings/widgets/setting_row.dart';
 import 'package:wyrm/features/settings/widgets/settings_section_header.dart';
 import 'package:wyrm/features/sharing/sharing_auth.dart';
-import 'package:wyrm/features/sharing/sharing_notifier.dart';
 import 'package:wyrm/features/sharing/widgets/sharing_text_prompt_dialog.dart';
+import 'package:wyrm/services/ports/sharing_access.dart';
 import 'package:wyrm/theme/theme.dart';
 import 'package:wyrm/widgets/dusk_glass_button.dart';
 import 'package:wyrm/widgets/dusk_glass_panel.dart';
@@ -20,15 +20,8 @@ class SharingSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final sharingMeta = ref.watch(
-      sharingProvider.select(
-        (s) => (
-          hasPermission: s.hasPermission,
-          hasPassword: s.hasPassword,
-          password: s.password,
-        ),
-      ),
-    );
+    final access = ref.watch(sharingAccessProvider);
+    final actions = ref.read(sharingAccessActionsProvider);
     final rootPath = ref.watch(
       appSettingsProvider.select((s) => s.sharingRootPath),
     );
@@ -53,17 +46,16 @@ class SharingSection extends ConsumerWidget {
           SettingRow(
             icon: Icons.folder_shared_rounded,
             title: 'All Files Access',
-            subtitle: sharingMeta.hasPermission
+            subtitle: access.hasPermission
                 ? 'Granted - tablet can store, browse, and relay shared files'
                 : 'Required on Android to read and write the shared folder',
             trailing: _AccessStatusTrailing(
-              isGranted: sharingMeta.hasPermission,
+              isGranted: access.hasPermission,
               onPressed: () {
-                final notifier = ref.read(sharingProvider.notifier);
-                if (sharingMeta.hasPermission) {
-                  notifier.refreshPermissionAndDirectory();
+                if (access.hasPermission) {
+                  actions.refreshPermission();
                 } else {
-                  notifier.requestPermission();
+                  actions.requestPermission();
                 }
               },
             ),
@@ -145,86 +137,68 @@ class SharingSection extends ConsumerWidget {
           SettingRow(
             icon: Icons.key_rounded,
             title: 'Sharing Password',
-            subtitle: sharingMeta.hasPassword
-                ? 'Password: ${sharingMeta.password}'
+            subtitle: access.hasPassword
+                ? (access.canRevealPassword
+                      ? 'Password: ${access.password}'
+                      : 'Password is set - shown only on the tablet')
                 : 'Not set - Web Remote and QR links stay locked',
             trailing: Wrap(
               spacing: 8.0,
-              children: sharingMeta.hasPassword
-                  ? [
-                      DuskGlassButton(
-                        onPressed: () {
-                          Clipboard.setData(
-                            ClipboardData(text: sharingMeta.password),
-                          );
-                          HapticFeedback.lightImpact();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Sharing password copied'),
-                              duration: Duration(seconds: 2),
-                            ),
-                          );
-                        },
-                        height: 36.0,
-                        padding: const EdgeInsetsDirectional.symmetric(
-                          horizontal: 12.0,
+              children: [
+                if (access.hasPassword && access.canRevealPassword)
+                  DuskGlassButton(
+                    onPressed: () {
+                      Clipboard.setData(
+                        ClipboardData(text: access.password ?? ''),
+                      );
+                      HapticFeedback.lightImpact();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Sharing password copied'),
+                          duration: Duration(seconds: 2),
                         ),
-                        icon: const Icon(
-                          Icons.copy_rounded,
-                          size: 15.0,
-                          color: AppColors.glacierAccent,
-                        ),
-                        label: const Text(
-                          'Copy',
-                          style: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 12.5,
-                          ),
-                        ),
+                      );
+                    },
+                    height: 36.0,
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: 12.0,
+                    ),
+                    icon: const Icon(
+                      Icons.copy_rounded,
+                      size: 15.0,
+                      color: AppColors.glacierAccent,
+                    ),
+                    label: const Text(
+                      'Copy',
+                      style: TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 12.5,
                       ),
-                      DuskGlassButton(
-                        onPressed: () => _promptPassword(
-                          context,
-                          ref,
-                          isChange: true,
-                          currentPassword: sharingMeta.password,
-                        ),
-                        height: 36.0,
-                        padding: const EdgeInsetsDirectional.symmetric(
-                          horizontal: 12.0,
-                        ),
-                        label: const Text(
-                          'Change',
-                          style: TextStyle(
-                            color: AppColors.glacierAccent,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ]
-                  : [
-                      DuskGlassButton(
-                        onPressed: () => _promptPassword(
-                          context,
-                          ref,
-                          isChange: false,
-                          currentPassword: '',
-                        ),
-                        height: 36.0,
-                        padding: const EdgeInsetsDirectional.symmetric(
-                          horizontal: 12.0,
-                        ),
-                        label: const Text(
-                          'Set Password',
-                          style: TextStyle(
-                            color: AppColors.glacierAccent,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
+                  ),
+                DuskGlassButton(
+                  onPressed: () => _promptPassword(
+                    context,
+                    actions,
+                    isChange: access.hasPassword,
+                    currentPassword: access.canRevealPassword
+                        ? access.password ?? ''
+                        : '',
+                  ),
+                  height: 36.0,
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: 12.0,
+                  ),
+                  label: Text(
+                    access.hasPassword ? 'Change' : 'Set Password',
+                    style: const TextStyle(
+                      color: AppColors.glacierAccent,
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -234,7 +208,7 @@ class SharingSection extends ConsumerWidget {
 
   Future<void> _promptPassword(
     BuildContext context,
-    WidgetRef ref, {
+    SharingAccessActions actions, {
     required bool isChange,
     required String currentPassword,
   }) async {
@@ -247,7 +221,7 @@ class SharingSection extends ConsumerWidget {
       minLength: SharingAuthService.minPasswordLength,
     );
     if (nextPassword == null) return;
-    ref.read(sharingProvider.notifier).setPassword(nextPassword);
+    await actions.setPassword(nextPassword);
   }
 }
 

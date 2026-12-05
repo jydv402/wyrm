@@ -10,7 +10,7 @@ import 'package:wyrm/features/clock/clock_provider.dart';
 import 'package:wyrm/features/reminder/active_alarm_provider.dart';
 import 'package:wyrm/features/reminder/reminders_notifier.dart';
 import 'package:wyrm/services/clock_provider.dart';
-import 'package:wyrm/services/notifications/fln_notification_gateway.dart';
+import 'package:wyrm/services/notifications/notification_actions.dart';
 import 'package:wyrm/services/notifications/notification_gateway.dart';
 
 /// Root coordinator bridging live clock ticks, notification gateway actions,
@@ -197,7 +197,7 @@ class ReminderCoordinator {
     final firedAt = event.occurrenceAt ?? _clock.now();
     final actionId = event.actionId?.trim();
 
-    if (actionId == FlnNotificationGateway.actionDismissId) {
+    if (actionId == NotificationActions.dismissId) {
       final active = _ref.read(activeAlarmProvider);
       if (active != null && active.reminder.id == reminderId) {
         await _ref.read(activeAlarmProvider.notifier).dismissActive();
@@ -209,18 +209,18 @@ class ReminderCoordinator {
       return;
     }
 
-    if (actionId == FlnNotificationGateway.actionSnoozeId) {
+    if (actionId == NotificationActions.snoozeId) {
       final active = _ref.read(activeAlarmProvider);
       if (active != null && active.reminder.id == reminderId) {
         await _ref
             .read(activeAlarmProvider.notifier)
-            .snoozeActive(FlnNotificationGateway.defaultSnoozeDuration);
+            .snoozeActive(NotificationActions.defaultSnoozeDuration);
       } else {
         await _ref
             .read(remindersProvider.notifier)
             .snoozeReminder(
               reminderId,
-              duration: FlnNotificationGateway.defaultSnoozeDuration,
+              duration: NotificationActions.defaultSnoozeDuration,
             );
       }
       return;

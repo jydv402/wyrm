@@ -1,10 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm/data/app_database.dart';
-import 'package:wyrm/data/database_service.dart';
 import 'package:wyrm/features/settings/widgets/setting_row.dart';
 import 'package:wyrm/features/settings/widgets/settings_section_header.dart';
+import 'package:wyrm/services/ports/backup_service.dart';
 import 'package:wyrm/theme/theme.dart';
 import 'package:wyrm/widgets/dusk_glass_button.dart';
 import 'package:wyrm/widgets/dusk_glass_panel.dart';
@@ -35,7 +34,7 @@ class DataBackupSection extends ConsumerWidget {
             icon: Icons.upload_file_rounded,
             title: 'Export backup',
             subtitle: 'Save every card, task, habit and setting to a JSON file',
-            trailing: _buildExportButton(context),
+            trailing: _buildExportButton(context, ref),
           ),
           SettingRow(
             icon: Icons.download_rounded,
@@ -50,9 +49,9 @@ class DataBackupSection extends ConsumerWidget {
     );
   }
 
-  Widget _buildExportButton(BuildContext context) {
+  Widget _buildExportButton(BuildContext context, WidgetRef ref) {
     return DuskGlassButton(
-      onPressed: () => _handleExport(context),
+      onPressed: () => _handleExport(context, ref),
       height: 38,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       label: const Text(
@@ -82,36 +81,38 @@ class DataBackupSection extends ConsumerWidget {
     );
   }
 
-  Future<void> _handleExport(BuildContext context) async {
-    final result = await AppDatabase.saveBackup();
+  Future<void> _handleExport(BuildContext context, WidgetRef ref) async {
+    final result = await ref.read(backupServiceProvider).exportBackup();
     if (!context.mounted) return;
     switch (result.status) {
-      case BackupFileStatus.cancelled:
+      case BackupTransferStatus.cancelled:
         return;
-      case BackupFileStatus.failed:
+      case BackupTransferStatus.failed:
         _showBackupMessage(
           context,
           result.error ?? 'The backup could not be saved.',
           isError: true,
         );
-      case BackupFileStatus.success:
+      case BackupTransferStatus.success:
         _showBackupMessage(context, 'Backup saved as ${result.location}.');
     }
   }
 
   Future<void> _handleImport(BuildContext context, WidgetRef ref) async {
-    final picked = await AppDatabase.openBackup();
-    if (!context.mounted || picked.status == BackupFileStatus.cancelled) return;
-    if (!_validateBackupFile(context, picked)) return;
+    final service = ref.read(backupServiceProvider);
+    final picked = await service.pickBackupToImport();
+    if (!context.mounted ||
+        picked.status == BackupTransferStatus.cancelled) {
+      return;
+    }
+    if (!_validateBackupFile(context, service, picked)) return;
 
     final contents = picked.contents!;
-    final name = picked.location ?? AppDatabase.backupFileName;
+    final name = picked.location ?? 'wyrm_backup.json';
     final confirmed = await _confirmRestore(context, name);
     if (confirmed != true || !context.mounted) return;
 
-    final success = await ref
-        .read(databaseServiceProvider)
-        .importAndReloadJson(contents);
+    final success = await service.importBackup(contents);
     if (!context.mounted) return;
     _showBackupMessage(
       context,
@@ -120,8 +121,12 @@ class DataBackupSection extends ConsumerWidget {
     );
   }
 
-  bool _validateBackupFile(BuildContext context, BackupFileResult picked) {
-    if (picked.status == BackupFileStatus.failed) {
+  bool _validateBackupFile(
+    BuildContext context,
+    BackupService service,
+    BackupTransfer picked,
+  ) {
+    if (picked.status == BackupTransferStatus.failed) {
       _showBackupMessage(
         context,
         picked.error ?? 'Could not open that backup.',
@@ -130,8 +135,8 @@ class DataBackupSection extends ConsumerWidget {
       return false;
     }
     final contents = picked.contents;
-    final name = picked.location ?? AppDatabase.backupFileName;
-    if (contents == null || !AppDatabase.isBackupJson(contents)) {
+    final name = picked.location ?? 'wyrm_backup.json';
+    if (contents == null || !service.isValidBackup(contents)) {
       _showBackupMessage(
         context,
         '$name is not a WYRM backup file.',

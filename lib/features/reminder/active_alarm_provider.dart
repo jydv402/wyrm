@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wyrm/core/notifications/reminder_model.dart';
 import 'package:wyrm/features/reminder/active_alarm_state.dart';
 import 'package:wyrm/features/reminder/reminders_notifier.dart';
-import 'package:wyrm/native/alarm_audio_gateway.dart';
+import 'package:wyrm/services/ports/alarm_audio_gateway.dart';
 
 export 'package:wyrm/features/reminder/active_alarm_state.dart';
 

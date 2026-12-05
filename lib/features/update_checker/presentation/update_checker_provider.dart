@@ -3,13 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wyrm/config/app_settings_state.dart';
 import 'package:wyrm/features/update_checker/models/update_info.dart';
 import 'package:wyrm/features/update_checker/presentation/update_dialog.dart';
-import 'package:wyrm/features/update_checker/services/update_checker_service.dart';
+import 'package:wyrm/services/ports/update_checker.dart';
 import 'package:wyrm/theme/theme.dart';
-
-/// Provider exposing the update checker service.
-final updateCheckerServiceProvider = Provider<UpdateCheckerService>((ref) {
-  return UpdateCheckerService();
-});
 
 /// Tracks whether a manual or automated update check is currently executing.
 final isCheckingUpdatesProvider =
@@ -44,7 +39,7 @@ class UpdateCheckerNotifier extends Notifier<AsyncValue<UpdateInfo?>> {
 
     try {
       final repo = ref.read(appSettingsProvider).githubRepo;
-      final service = ref.read(updateCheckerServiceProvider);
+      final service = ref.read(updateCheckerEngineProvider);
       final info = await service.check(githubRepo: repo);
 
       state = AsyncValue.data(info);
@@ -103,7 +98,7 @@ class UpdateCheckerNotifier extends Notifier<AsyncValue<UpdateInfo?>> {
 
     ref.read(isCheckingUpdatesProvider.notifier).setChecking(true);
     try {
-      final service = ref.read(updateCheckerServiceProvider);
+      final service = ref.read(updateCheckerEngineProvider);
       final info = await service.check(githubRepo: settings.githubRepo);
 
       state = AsyncValue.data(info);

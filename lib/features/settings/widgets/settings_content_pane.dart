@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wyrm/config/card_layout_state.dart';
-import 'package:wyrm/features/network/network_info.dart';
 import 'package:wyrm/features/settings/widgets/app_updates_section.dart';
 import 'package:wyrm/features/settings/widgets/appearance_section.dart';
 import 'package:wyrm/features/settings/widgets/clock_calendar_section.dart';
@@ -10,8 +9,7 @@ import 'package:wyrm/features/settings/widgets/display_section.dart';
 import 'package:wyrm/features/settings/widgets/network_section.dart';
 import 'package:wyrm/features/settings/widgets/reminders_section.dart';
 import 'package:wyrm/features/settings/widgets/sharing_section.dart';
-import 'package:wyrm/server/server_provider.dart';
-import 'package:wyrm/server/web_server.dart';
+import 'package:wyrm/services/ports/network_status_repository.dart';
 
 /// Scrollable content pane containing grouped Dusk Glass panels for each category.
 class SettingsContentPane extends ConsumerWidget {
@@ -22,11 +20,8 @@ class SettingsContentPane extends ConsumerWidget {
     final layoutConfig = ref.watch(cardLayoutProvider);
     final isNightstand = layoutConfig.clock == CardSize.nightstand;
 
-    final ipAsync = ref.watch(localIpProvider);
-    final ipAddress = ipAsync.value ?? '127.0.0.1';
-    final server = ref.watch(webServerProvider);
-    final serverPort = server.port ?? ShelfWebServer.defaultPort;
-    final serverUrl = 'http://$ipAddress:$serverPort';
+    final statusAsync = ref.watch(networkStatusProvider);
+    final serverUrl = statusAsync.value?.serverUrl ?? 'http://127.0.0.1:8081';
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),

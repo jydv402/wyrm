@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wyrm/core/notifications/reminder_model.dart';
 import 'package:wyrm/core/notifications/reminder_scheduler.dart';
-import 'package:wyrm/services/notifications/fln_notification_gateway.dart';
+import 'package:wyrm/services/notifications/notification_gateway_factory.dart';
 
 /// Notification tap or shade action event forwarded by [NotificationGateway].
 class NotificationTapEvent {
@@ -204,8 +204,11 @@ Future<void> rebuildNotificationsAfterRestore({
 }
 
 /// Riverpod provider exposing [NotificationGateway] (overridden in tests).
+///
+/// Builds the plugin-backed gateway on native targets and a no-op gateway on
+/// the web remote, which forwards desk permissions instead of scheduling.
 final notificationGatewayProvider = Provider<NotificationGateway>((ref) {
-  final gateway = FlnNotificationGateway();
-  ref.onDispose(gateway.dispose);
+  final gateway = createNotificationGateway();
+  ref.onDispose(() => disposeNotificationGateway(gateway));
   return gateway;
 });

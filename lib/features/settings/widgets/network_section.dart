@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm/features/network/network_info.dart';
-import 'package:wyrm/features/network/network_modal.dart';
 import 'package:wyrm/features/settings/widgets/settings_section_header.dart';
-import 'package:wyrm/server/server_provider.dart';
-import 'package:wyrm/server/web_server.dart';
+import 'package:wyrm/services/ports/connection_modal_presenter.dart';
+import 'package:wyrm/services/ports/network_status_repository.dart';
 import 'package:wyrm/theme/theme.dart';
 import 'package:wyrm/widgets/dusk_glass_button.dart';
 import 'package:wyrm/widgets/dusk_glass_panel.dart';
@@ -15,11 +13,8 @@ class NetworkSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ipAsync = ref.watch(localIpProvider);
-    final ipAddress = ipAsync.value ?? '127.0.0.1';
-    final server = ref.watch(webServerProvider);
-    final serverPort = server.port ?? ShelfWebServer.defaultPort;
-    final serverUrl = 'http://$ipAddress:$serverPort';
+    final statusAsync = ref.watch(networkStatusProvider);
+    final serverUrl = statusAsync.value?.serverUrl ?? 'http://127.0.0.1:8081';
 
     return DuskGlassPanel(
       tone: AppColors.glacier,
@@ -100,7 +95,7 @@ class NetworkSection extends ConsumerWidget {
 
   Widget _buildQrButton(BuildContext context, WidgetRef ref) {
     return DuskGlassButton(
-      onPressed: () => NetworkConnectionModal.show(context, ref),
+      onPressed: () => ref.read(connectionModalPresenterProvider)(context, ref),
       height: 32,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       label: const Row(

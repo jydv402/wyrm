@@ -11,6 +11,7 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:wyrm/core/notifications/reminder_model.dart';
 import 'package:wyrm/core/notifications/reminder_scheduler.dart';
 import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/services/notifications/notification_actions.dart';
 import 'package:wyrm/services/notifications/notification_gateway.dart';
 
 /// Top-level background notification action handler invoked in a headless
@@ -135,13 +136,14 @@ class FlnNotificationGateway implements NotificationGateway {
       'Full-screen alarm alerts for scheduled reminders';
 
   /// Shade action identifier to dismiss/cancel a ringing reminder.
-  static const String actionDismissId = 'dismiss';
+  static const String actionDismissId = NotificationActions.dismissId;
 
   /// Shade action identifier to snooze a ringing reminder for 10 minutes.
-  static const String actionSnoozeId = 'snooze';
+  static const String actionSnoozeId = NotificationActions.snoozeId;
 
   /// Default duration applied by the shade snooze action.
-  static const Duration defaultSnoozeDuration = Duration(minutes: 10);
+  static const Duration defaultSnoozeDuration =
+      NotificationActions.defaultSnoozeDuration;
 
   static const String _androidDefaultIcon = 'ic_launcher_monochrome';
   static const String _darwinCategoryId = 'wyrm_reminders_category';
