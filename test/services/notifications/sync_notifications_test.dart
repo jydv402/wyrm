@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wyrm/core/notifications/deterministic_id.dart';
 import 'package:wyrm/core/notifications/reminder_model.dart';
 import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/data/local/local_reminder_repository.dart';
 import 'package:wyrm/data/repositories/repositories.dart';
 import 'package:wyrm/services/clock_provider.dart';
 import 'package:wyrm/services/notifications/fake_notification_gateway.dart';
@@ -297,7 +298,7 @@ void main() {
 
     test('AppDatabase.invalidateCache and ReminderRepository.loadReminders observe external disk writes', () async {
       final now = DateTime(2026, 6, 15, 8, 0);
-      const repo = ReminderRepository();
+      const repo = LocalReminderRepository();
 
       final initial = ReminderItem(
         id: 'cross-iso-1',

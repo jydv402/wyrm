@@ -1,26 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm/config/card_layout_state.dart';
-import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/data/ports/card_layout_repository.dart';
+import 'package:wyrm/data/repositories/default_repositories.dart';
 
-/// Single write path and data persistence repository for dashboard card layout.
-class CardLayoutRepository {
-  const CardLayoutRepository();
+export 'package:wyrm/data/ports/card_layout_repository.dart';
 
-  /// Loads card layout configuration from the database.
-  Future<CardLayoutConfig> loadLayout() async {
-    final raw = await AppDatabase.readSection('layout');
-    return raw is Map<String, dynamic>
-        ? CardLayoutConfig.fromJson(raw)
-        : const CardLayoutConfig();
-  }
-
-  /// Persists the updated card layout configuration to the database.
-  Future<void> saveLayout(CardLayoutConfig config) async {
-    await AppDatabase.writeSection('layout', config.toJson());
-  }
-}
-
-/// Provider exposing the [CardLayoutRepository].
-final cardLayoutRepositoryProvider = Provider<CardLayoutRepository>((ref) {
-  return const CardLayoutRepository();
-});
+/// Provider exposing the [CardLayoutRepository] for the active app role.
+final cardLayoutRepositoryProvider = Provider<CardLayoutRepository>(
+  (ref) => createDefaultCardLayoutRepository(),
+);

@@ -1,29 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm/data/app_database.dart';
-import 'package:wyrm/features/tasks/task_model.dart';
+import 'package:wyrm/data/ports/task_repository.dart';
+import 'package:wyrm/data/repositories/default_repositories.dart';
 
-/// Single write path and data persistence repository for task items.
-class TaskRepository {
-  const TaskRepository();
+export 'package:wyrm/data/ports/task_repository.dart';
 
-  /// Loads all stored task items from the database.
-  Future<List<TaskItem>> loadTasks() async {
-    final raw = await AppDatabase.readSection('tasks');
-    return raw is List
-        ? raw.whereType<Map<String, dynamic>>().map(TaskItem.fromJson).toList()
-        : <TaskItem>[];
-  }
-
-  /// Persists the updated list of task items to the database.
-  Future<void> saveTasks(List<TaskItem> tasks) async {
-    await AppDatabase.writeSection(
-      'tasks',
-      tasks.map((t) => t.toJson()).toList(),
-    );
-  }
-}
-
-/// Provider exposing the [TaskRepository].
-final taskRepositoryProvider = Provider<TaskRepository>((ref) {
-  return const TaskRepository();
-});
+/// Provider exposing the [TaskRepository] for the active app role.
+final taskRepositoryProvider = Provider<TaskRepository>(
+  (ref) => createDefaultTaskRepository(),
+);

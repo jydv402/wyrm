@@ -1,26 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm/config/app_settings_state.dart';
-import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/data/ports/settings_repository.dart';
+import 'package:wyrm/data/repositories/default_repositories.dart';
 
-/// Single write path and data persistence repository for application settings.
-class SettingsRepository {
-  const SettingsRepository();
+export 'package:wyrm/data/ports/settings_repository.dart';
 
-  /// Loads application settings configuration from the database.
-  Future<AppSettingsConfig> loadSettings() async {
-    final raw = await AppDatabase.readSection('settings');
-    return raw is Map<String, dynamic>
-        ? AppSettingsConfig.fromJson(raw)
-        : const AppSettingsConfig();
-  }
-
-  /// Persists the updated application settings configuration to the database.
-  Future<void> saveSettings(AppSettingsConfig config) async {
-    await AppDatabase.writeSection('settings', config.toJson());
-  }
-}
-
-/// Provider exposing the [SettingsRepository].
-final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
-  return const SettingsRepository();
-});
+/// Provider exposing the [SettingsRepository] for the active app role.
+final settingsRepositoryProvider = Provider<SettingsRepository>(
+  (ref) => createDefaultSettingsRepository(),
+);

@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/data/repositories/display_repository.dart';
 
 import 'display_service.dart';
 
@@ -40,18 +40,20 @@ class DisplayState {
 
 /// Manages reactive display state, applying every change to the native panel.
 class DisplayNotifier extends Notifier<DisplayState> {
+  DisplayRepository get _repository => ref.read(displayRepositoryProvider);
+
   @override
   DisplayState build() {
     _initializeFromDisk();
     return const DisplayState();
   }
 
-  /// Hydrates persisted brightness from the `display` database section.
+  /// Hydrates persisted brightness from the active repository.
   Future<void> _initializeFromDisk() async {
-    final raw = await AppDatabase.readSection('display');
-    state = raw is Map<String, dynamic>
-        ? DisplayState.fromJson(raw)
-        : const DisplayState();
+    final brightness = await _repository.loadBrightness();
+    state = brightness == null
+        ? const DisplayState()
+        : DisplayState.fromJson({'brightness': brightness});
     _applyToDevice();
   }
 
@@ -60,7 +62,7 @@ class DisplayNotifier extends Notifier<DisplayState> {
     final clamped = value.clamp(DisplayState.minBrightness, 1.0);
     if (state.brightness == clamped) return;
     state = state.copyWith(brightness: clamped);
-    AppDatabase.writeSection('display', state.toJson());
+    _repository.saveBrightness(clamped);
     _applyToDevice();
   }
 

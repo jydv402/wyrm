@@ -1,29 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm/data/app_database.dart';
-import 'package:wyrm/features/habits/habit_model.dart';
+import 'package:wyrm/data/ports/habit_repository.dart';
+import 'package:wyrm/data/repositories/default_repositories.dart';
 
-/// Single write path and data persistence repository for habit items.
-class HabitRepository {
-  const HabitRepository();
+export 'package:wyrm/data/ports/habit_repository.dart';
 
-  /// Loads all stored habit items from the database.
-  Future<List<HabitItem>> loadHabits() async {
-    final raw = await AppDatabase.readSection('habits');
-    return raw is List
-        ? raw.whereType<Map<String, dynamic>>().map(HabitItem.fromJson).toList()
-        : <HabitItem>[];
-  }
-
-  /// Persists the updated list of habit items to the database.
-  Future<void> saveHabits(List<HabitItem> habits) async {
-    await AppDatabase.writeSection(
-      'habits',
-      habits.map((h) => h.toJson()).toList(),
-    );
-  }
-}
-
-/// Provider exposing the [HabitRepository].
-final habitRepositoryProvider = Provider<HabitRepository>((ref) {
-  return const HabitRepository();
-});
+/// Provider exposing the [HabitRepository] for the active app role.
+final habitRepositoryProvider = Provider<HabitRepository>(
+  (ref) => createDefaultHabitRepository(),
+);

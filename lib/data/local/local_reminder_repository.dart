@@ -1,0 +1,40 @@
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/data/ports/reminder_repository.dart';
+
+/// Local-storage [ReminderRepository] backed by the JSON document database.
+class LocalReminderRepository implements ReminderRepository {
+  /// Creates a [LocalReminderRepository].
+  const LocalReminderRepository();
+
+  @override
+  Future<List<ReminderItem>> loadReminders() async {
+    // Bypass the stale in-memory cache in case a background isolate updated
+    // the `'reminders'` section.
+    AppDatabase.invalidateCache();
+    final raw = await AppDatabase.readSection('reminders', forceRefresh: true);
+    return raw is List
+        ? raw
+              .whereType<Map<dynamic, dynamic>>()
+              .map(
+                (entry) =>
+                    ReminderItem.fromJson(Map<String, dynamic>.from(entry)),
+              )
+              .toList()
+        : <ReminderItem>[];
+  }
+
+  @override
+  Future<List<ReminderItem>> activeReminders() async {
+    final all = await loadReminders();
+    return all.where((item) => item.isEnabled).toList();
+  }
+
+  @override
+  Future<void> saveReminders(List<ReminderItem> reminders) async {
+    await AppDatabase.writeSection(
+      'reminders',
+      reminders.map((r) => r.toJson()).toList(),
+    );
+  }
+}
