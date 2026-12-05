@@ -37,7 +37,20 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        manifestPlaceholders["appName"] = "WYRM"
+    }
+
+    flavorDimensions += "role"
+
+    productFlavors {
+        create("desk") {
+            dimension = "role"
+            manifestPlaceholders["appName"] = "WYRM"
+        }
+        create("remote") {
+            dimension = "role"
+            applicationId = "com.jdmakes.wyrm.remote"
+            manifestPlaceholders["appName"] = "WYRM Remote"
+        }
     }
 
     signingConfigs {
@@ -59,10 +72,10 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appName"] = "WYRM (Debug)"
+            manifestPlaceholders["appNameSuffix"] = " (Debug)"
         }
         release {
-            manifestPlaceholders["appName"] = "WYRM"
+            manifestPlaceholders["appNameSuffix"] = ""
             val releaseSigningConfig = signingConfigs.getByName("release")
             signingConfig = if (releaseSigningConfig.storeFile?.exists() == true) {
                 releaseSigningConfig

@@ -51,16 +51,16 @@ jobs:
 
       - name: Build Universal APK
         run: |
-          flutter build apk --release
+          flutter build apk --release --flavor desk
           mkdir -p release_apks
-          cp build/app/outputs/flutter-apk/app-release.apk release_apks/wyrm_universal.apk
+          cp build/app/outputs/flutter-apk/app-desk-release.apk release_apks/wyrm_universal.apk
 
       - name: Build Split-per-ABI APKs
         run: |
-          flutter build apk --release --split-per-abi
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk release_apks/wyrm_arm64-v8a.apk
-          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk release_apks/wyrm_armeabi-v7a.apk
-          cp build/app/outputs/flutter-apk/app-x86_64-release.apk release_apks/wyrm_x86_64.apk
+          flutter build apk --release --flavor desk --split-per-abi
+          cp build/app/outputs/flutter-apk/app-desk-arm64-v8a-release.apk release_apks/wyrm_arm64-v8a.apk
+          cp build/app/outputs/flutter-apk/app-desk-armeabi-v7a-release.apk release_apks/wyrm_armeabi-v7a.apk
+          cp build/app/outputs/flutter-apk/app-desk-x86_64-release.apk release_apks/wyrm_x86_64.apk
 
       - name: Verify release APKs
         run: |
