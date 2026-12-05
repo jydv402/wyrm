@@ -7,7 +7,7 @@ import 'package:wyrm/features/habits/habit_model.dart';
 import 'package:wyrm/features/habits/habits_state.dart';
 import 'package:wyrm/features/habits/widgets/habits_expanded_grid.dart';
 import 'package:wyrm/features/habits/widgets/habits_small_view.dart';
-import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/routing/app_routes.dart';
 import 'package:wyrm/theme/theme.dart';
 import 'package:wyrm/widgets/dusk_card_scaffold.dart';
 import 'package:wyrm/widgets/dusk_glass_button.dart';

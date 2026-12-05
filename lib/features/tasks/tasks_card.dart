@@ -5,7 +5,7 @@ import 'package:wyrm/config/card_layout_state.dart';
 import 'package:wyrm/features/tasks/tasks_state.dart';
 import 'package:wyrm/features/tasks/widgets/tasks_expanded_layout.dart';
 import 'package:wyrm/features/tasks/widgets/tasks_small_layout.dart';
-import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/routing/app_routes.dart';
 import 'package:wyrm/theme/theme.dart';
 import 'package:wyrm/widgets/dusk_card_scaffold.dart';
 import 'package:wyrm/widgets/dusk_image_backdrop.dart';

@@ -5,7 +5,7 @@ import 'package:wyrm/config/app_settings_state.dart';
 import 'package:wyrm/features/calendar/calendar_state.dart';
 import 'package:wyrm/features/calendar/widgets/calendar_month_view.dart';
 import 'package:wyrm/features/calendar/widgets/milestone_tile.dart';
-import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/routing/app_routes.dart';
 import 'package:wyrm/theme/theme.dart';
 import 'package:wyrm/widgets/dusk_glass_button.dart';
 

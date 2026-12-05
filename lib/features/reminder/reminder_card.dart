@@ -9,7 +9,7 @@ import 'package:wyrm/features/reminder/reminder_editor_screen.dart';
 import 'package:wyrm/features/reminder/reminders_notifier.dart';
 import 'package:wyrm/features/reminder/widgets/reminder_card_fullscreen.dart';
 import 'package:wyrm/features/reminder/widgets/reminder_card_list.dart';
-import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/routing/app_routes.dart';
 import 'package:wyrm/services/clock_provider.dart';
 import 'package:wyrm/theme/theme.dart';
 import 'package:wyrm/widgets/dusk_card_scaffold.dart';
