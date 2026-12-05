@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/core/date_names.dart';
-import 'package:wyrm_desk/features/calendar/calendar_card.dart';
-import 'package:wyrm_desk/features/calendar/calendar_model.dart';
-import 'package:wyrm_desk/features/calendar/calendar_state.dart';
-import 'package:wyrm_desk/features/calendar/dusk_date_picker_dialog.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/core/date_names.dart';
+import 'package:wyrm/features/calendar/calendar_card.dart';
+import 'package:wyrm/features/calendar/calendar_model.dart';
+import 'package:wyrm/features/calendar/calendar_state.dart';
+import 'package:wyrm/features/calendar/dusk_date_picker_dialog.dart';
 
 void main() {
   group('CalendarMilestone Model', () {

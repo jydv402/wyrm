@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/data/repositories/settings_repository.dart';
-import 'package:wyrm_desk/features/network/network_info.dart';
-import 'package:wyrm_desk/features/sharing/sharing_card.dart';
-import 'package:wyrm_desk/features/sharing/sharing_models.dart';
-import 'package:wyrm_desk/features/sharing/sharing_notifier.dart';
-import 'package:wyrm_desk/features/sharing/sharing_service.dart';
-import 'package:wyrm_desk/native/sharing_gateway.dart';
-import 'package:wyrm_desk/server/server_provider.dart';
-import 'package:wyrm_desk/server/web_server.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/data/repositories/settings_repository.dart';
+import 'package:wyrm/features/network/network_info.dart';
+import 'package:wyrm/features/sharing/sharing_card.dart';
+import 'package:wyrm/features/sharing/sharing_models.dart';
+import 'package:wyrm/features/sharing/sharing_notifier.dart';
+import 'package:wyrm/features/sharing/sharing_service.dart';
+import 'package:wyrm/native/sharing_gateway.dart';
+import 'package:wyrm/server/server_provider.dart';
+import 'package:wyrm/server/web_server.dart';
+import 'package:wyrm/theme/theme.dart';
 
 class _InMemorySettingsRepository implements SettingsRepository {
   final AppSettingsConfig config;

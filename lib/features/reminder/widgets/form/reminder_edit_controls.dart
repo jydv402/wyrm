@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 /// Edit-only controls: enabled switch and destructive delete action.
 class ReminderEditControls extends StatelessWidget {

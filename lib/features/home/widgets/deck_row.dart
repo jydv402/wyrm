@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/features/calendar/calendar_card.dart';
-import 'package:wyrm_desk/features/clock/clock_card.dart';
-import 'package:wyrm_desk/features/habits/habits_card.dart';
-import 'package:wyrm_desk/features/reminder/reminder_card.dart';
-import 'package:wyrm_desk/features/sharing/sharing_card.dart';
-import 'package:wyrm_desk/features/tasks/tasks_card.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/features/calendar/calendar_card.dart';
+import 'package:wyrm/features/clock/clock_card.dart';
+import 'package:wyrm/features/habits/habits_card.dart';
+import 'package:wyrm/features/reminder/reminder_card.dart';
+import 'package:wyrm/features/sharing/sharing_card.dart';
+import 'package:wyrm/features/tasks/tasks_card.dart';
 
 /// One row of adaptive-width card columns inside a horizontally scrollable
 /// canvas; column widths are computed from the viewport constraints and

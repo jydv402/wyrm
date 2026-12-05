@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/habits/habit_model.dart';
-import 'package:wyrm_desk/features/habits/habits_card.dart';
-import 'package:wyrm_desk/features/habits/habits_state.dart';
-import 'package:wyrm_desk/features/habits/widgets/habits_empty_state.dart';
-import 'package:wyrm_desk/features/habits/widgets/universal_habit_card.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/habits/habit_model.dart';
+import 'package:wyrm/features/habits/habits_card.dart';
+import 'package:wyrm/features/habits/habits_state.dart';
+import 'package:wyrm/features/habits/widgets/habits_empty_state.dart';
+import 'package:wyrm/features/habits/widgets/universal_habit_card.dart';
 
 /// Compact Small card view: Directly renders the focused Universal Habit Card.
 class HabitsSmallView extends ConsumerWidget {

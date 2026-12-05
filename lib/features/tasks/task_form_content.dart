@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/keyboard/in_app_keyboard_text_field.dart';
-import 'package:wyrm_desk/features/tasks/widgets/priority_option_chip.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/keyboard/in_app_keyboard_text_field.dart';
+import 'package:wyrm/features/tasks/widgets/priority_option_chip.dart';
+import 'package:wyrm/theme/theme.dart';
 
-export 'package:wyrm_desk/features/tasks/widgets/priority_option_chip.dart';
-export 'package:wyrm_desk/features/tasks/widgets/task_preview_card.dart';
+export 'package:wyrm/features/tasks/widgets/priority_option_chip.dart';
+export 'package:wyrm/features/tasks/widgets/task_preview_card.dart';
 
 /// Reusable form content for creating and editing tasks in Dusk Glass style.
 class TaskFormContent extends StatelessWidget {

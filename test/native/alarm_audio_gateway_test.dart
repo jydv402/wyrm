@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wyrm_desk/native/alarm_audio_gateway.dart';
+import 'package:wyrm/native/alarm_audio_gateway.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

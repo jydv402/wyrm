@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/features/sharing/sharing_notifier.dart';
-import 'package:wyrm_desk/features/sharing/widgets/sharing_browser_body.dart';
-import 'package:wyrm_desk/features/sharing/widgets/sharing_small_body.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_card_scaffold.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/features/sharing/sharing_notifier.dart';
+import 'package:wyrm/features/sharing/widgets/sharing_browser_body.dart';
+import 'package:wyrm/features/sharing/widgets/sharing_small_body.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_card_scaffold.dart';
 
 /// Dusk Glass Cobalt Local File Sharing card displaying permission status,
 /// quick password/QR controls, and the full folder browser across deck tiers.

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/sharing/sharing_models.dart';
-import 'package:wyrm_desk/features/sharing/sharing_path.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/features/sharing/sharing_models.dart';
+import 'package:wyrm/features/sharing/sharing_path.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
 
 /// Destination folder picker modal for moving a shared file or subfolder.
 class SharingMoveDialog extends StatelessWidget {

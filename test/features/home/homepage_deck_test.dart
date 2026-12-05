@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/features/calendar/calendar_card.dart';
-import 'package:wyrm_desk/features/clock/clock_card.dart';
-import 'package:wyrm_desk/widgets/top_pill_bar.dart';
-import 'package:wyrm_desk/widgets/card_edit_button.dart';
-import 'package:wyrm_desk/features/habits/habits_card.dart';
-import 'package:wyrm_desk/features/home/homepage.dart';
-import 'package:wyrm_desk/features/reminder/reminder_card.dart';
-import 'package:wyrm_desk/features/sharing/sharing_card.dart';
-import 'package:wyrm_desk/features/tasks/tasks_card.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/features/calendar/calendar_card.dart';
+import 'package:wyrm/features/clock/clock_card.dart';
+import 'package:wyrm/widgets/top_pill_bar.dart';
+import 'package:wyrm/widgets/card_edit_button.dart';
+import 'package:wyrm/features/habits/habits_card.dart';
+import 'package:wyrm/features/home/homepage.dart';
+import 'package:wyrm/features/reminder/reminder_card.dart';
+import 'package:wyrm/features/sharing/sharing_card.dart';
+import 'package:wyrm/features/tasks/tasks_card.dart';
 
 /// Integration tests for the homepage deck shell: card rendering, in-place
 /// card-size popup menus, and scroll/stack behaviour across size changes.

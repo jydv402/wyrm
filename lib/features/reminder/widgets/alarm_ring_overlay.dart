@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/clock/clock_provider.dart';
-import 'package:wyrm_desk/features/reminder/active_alarm_provider.dart';
-import 'package:wyrm_desk/features/reminder/widgets/alarm/alarm_backdrop.dart';
-import 'package:wyrm_desk/features/reminder/widgets/alarm/alarm_layouts.dart';
-import 'package:wyrm_desk/services/clock_provider.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/clock/clock_provider.dart';
+import 'package:wyrm/features/reminder/active_alarm_provider.dart';
+import 'package:wyrm/features/reminder/widgets/alarm/alarm_backdrop.dart';
+import 'package:wyrm/features/reminder/widgets/alarm/alarm_layouts.dart';
+import 'package:wyrm/services/clock_provider.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Root host overlaying [AlarmRingOverlay] over any active route when an alarm
 /// is ringing (`activeAlarmProvider != null`).

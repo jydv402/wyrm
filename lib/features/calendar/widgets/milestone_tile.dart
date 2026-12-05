@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/calendar/calendar_model.dart';
-import 'package:wyrm_desk/features/calendar/calendar_state.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/features/calendar/calendar_model.dart';
+import 'package:wyrm/features/calendar/calendar_state.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 /// Single Dusk Glass milestone row with countdown label and delete action.
 class MilestoneTile extends ConsumerWidget {

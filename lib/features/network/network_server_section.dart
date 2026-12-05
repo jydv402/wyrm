@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:qr/qr.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
-import 'package:wyrm_desk/features/network/network_info.dart';
-import 'package:wyrm_desk/server/server_responses.dart';
-import 'package:wyrm_desk/server/server_section.dart';
+import 'package:wyrm/features/network/network_info.dart';
+import 'package:wyrm/server/server_responses.dart';
+import 'package:wyrm/server/server_section.dart';
 
 /// Network feature's web remote surface: the connection-modal toggle route,
 /// QR code SVG generation, the `toggle_network_modal` WebSocket command, and

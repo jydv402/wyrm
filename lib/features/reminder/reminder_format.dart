@@ -1,5 +1,5 @@
-import 'package:wyrm_desk/core/date_names.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/date_names.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
 
 const Map<int, String> _weekdayAbbr = <int, String>{
   DateTime.monday: 'Mon',

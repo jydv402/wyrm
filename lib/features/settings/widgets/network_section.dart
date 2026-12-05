@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/features/network/network_info.dart';
-import 'package:wyrm_desk/features/network/network_modal.dart';
-import 'package:wyrm_desk/features/settings/widgets/settings_section_header.dart';
-import 'package:wyrm_desk/server/server_provider.dart';
-import 'package:wyrm_desk/server/web_server.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/features/network/network_info.dart';
+import 'package:wyrm/features/network/network_modal.dart';
+import 'package:wyrm/features/settings/widgets/settings_section_header.dart';
+import 'package:wyrm/server/server_provider.dart';
+import 'package:wyrm/server/web_server.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
 
 /// Section 4: Web Remote Companion panel.
 class NetworkSection extends ConsumerWidget {

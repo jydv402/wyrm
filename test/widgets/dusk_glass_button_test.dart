@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 void main() {
   group('DuskGlassButton', () {

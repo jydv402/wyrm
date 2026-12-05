@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/core/date_names.dart';
-import 'package:wyrm_desk/features/calendar/calendar_state.dart';
-import 'package:wyrm_desk/features/calendar/widgets/calendar_date_banner.dart';
-import 'package:wyrm_desk/features/calendar/widgets/calendar_grid.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/core/date_names.dart';
+import 'package:wyrm/features/calendar/calendar_state.dart';
+import 'package:wyrm/features/calendar/widgets/calendar_date_banner.dart';
+import 'package:wyrm/features/calendar/widgets/calendar_grid.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Compact month view: date banner, month title, and day grid.
 class CalendarMonthView extends StatelessWidget {

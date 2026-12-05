@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/features/reminder/reminder_state.dart';
-import 'package:wyrm_desk/features/reminder/reminders_notifier.dart';
-import 'package:wyrm_desk/features/reminder/widgets/reminder_empty_state.dart';
-import 'package:wyrm_desk/features/reminder/widgets/reminder_filter_pills.dart';
-import 'package:wyrm_desk/features/reminder/widgets/reminder_next_up_banner.dart';
-import 'package:wyrm_desk/features/reminder/widgets/reminder_permission_banner.dart';
-import 'package:wyrm_desk/features/reminder/widgets/reminder_tile.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/features/reminder/reminder_state.dart';
+import 'package:wyrm/features/reminder/reminders_notifier.dart';
+import 'package:wyrm/features/reminder/widgets/reminder_empty_state.dart';
+import 'package:wyrm/features/reminder/widgets/reminder_filter_pills.dart';
+import 'package:wyrm/features/reminder/widgets/reminder_next_up_banner.dart';
+import 'package:wyrm/features/reminder/widgets/reminder_permission_banner.dart';
+import 'package:wyrm/features/reminder/widgets/reminder_tile.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Next-up banner, filter pills, and full-width reminder list for small/medium.
 class ReminderCardList extends ConsumerWidget {

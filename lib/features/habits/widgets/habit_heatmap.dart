@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/core/date_names.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/features/habits/habit_model.dart';
+import 'package:wyrm/core/date_names.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/features/habits/habit_model.dart';
 
 /// Calendar-style monthly contribution heatmap showing daily activity dots.
 class HabitHeatmap extends StatelessWidget {

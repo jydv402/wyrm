@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Single alphanumeric or space key button for virtual keyboards with tactile spring physics.
 class KeyButton extends StatefulWidget {

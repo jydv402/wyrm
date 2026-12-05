@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:wyrm_desk/core/notifications/reminder_scheduler.dart';
-import 'package:wyrm_desk/services/notifications/notification_gateway.dart';
+import 'package:wyrm/core/notifications/reminder_scheduler.dart';
+import 'package:wyrm/services/notifications/notification_gateway.dart';
 
 /// Recorded scheduled notification entry held inside [FakeNotificationGateway].
 class FakeScheduledNotification {

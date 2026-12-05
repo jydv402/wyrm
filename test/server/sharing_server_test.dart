@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:wyrm_desk/features/sharing/sharing_auth.dart';
-import 'package:wyrm_desk/features/sharing/sharing_server_section.dart';
-import 'package:wyrm_desk/features/sharing/sharing_service.dart';
-import 'package:wyrm_desk/server/web_server.dart';
+import 'package:wyrm/features/sharing/sharing_auth.dart';
+import 'package:wyrm/features/sharing/sharing_server_section.dart';
+import 'package:wyrm/features/sharing/sharing_service.dart';
+import 'package:wyrm/server/web_server.dart';
 
 void main() {
   group('SharingServerSection HTTP auth, upload & Range download', () {

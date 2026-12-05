@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_card_header.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_card_header.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
 
 /// The one dashboard card frame: Dusk Glass surface, header row, and body.
 ///

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/tasks/task_model.dart';
-import 'package:wyrm_desk/features/tasks/widgets/task_row.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/tasks/task_model.dart';
+import 'package:wyrm/features/tasks/widgets/task_row.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Dual-pane split view for Medium & Fullscreen modes.
 class TasksExpandedLayout extends StatelessWidget {

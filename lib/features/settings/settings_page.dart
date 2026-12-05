@@ -2,11 +2,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:wyrm_desk/routing/app_router.dart';
-import 'package:wyrm_desk/features/settings/widgets/settings_ambient_backdrop.dart';
-import 'package:wyrm_desk/features/settings/widgets/settings_content_pane.dart';
-import 'package:wyrm_desk/features/settings/widgets/settings_top_bar.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/features/settings/widgets/settings_ambient_backdrop.dart';
+import 'package:wyrm/features/settings/widgets/settings_content_pane.dart';
+import 'package:wyrm/features/settings/widgets/settings_top_bar.dart';
+import 'package:wyrm/theme/theme.dart';
 
 export 'widgets/app_updates_section.dart';
 export 'widgets/appearance_section.dart';

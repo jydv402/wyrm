@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/sharing/sharing_notifier.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/features/sharing/sharing_notifier.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 /// Permission gate displayed when `MANAGE_EXTERNAL_STORAGE` is not yet granted.
 class SharingPermissionGate extends ConsumerWidget {

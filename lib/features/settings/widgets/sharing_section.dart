@@ -1,16 +1,16 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/settings/widgets/setting_row.dart';
-import 'package:wyrm_desk/features/settings/widgets/settings_section_header.dart';
-import 'package:wyrm_desk/features/sharing/sharing_auth.dart';
-import 'package:wyrm_desk/features/sharing/sharing_notifier.dart';
-import 'package:wyrm_desk/features/sharing/widgets/sharing_text_prompt_dialog.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_pill.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/settings/widgets/setting_row.dart';
+import 'package:wyrm/features/settings/widgets/settings_section_header.dart';
+import 'package:wyrm/features/sharing/sharing_auth.dart';
+import 'package:wyrm/features/sharing/sharing_notifier.dart';
+import 'package:wyrm/features/sharing/widgets/sharing_text_prompt_dialog.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/widgets/dusk_glass_pill.dart';
 
 /// Settings panel for `@sharing/` storage permission, Unified Shared Folder
 /// root path, device-wide browse scope, and Web Remote sharing password.

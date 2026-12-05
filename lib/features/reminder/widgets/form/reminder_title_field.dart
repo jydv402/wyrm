@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/keyboard/in_app_keyboard_text_field.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_form_section.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/keyboard/in_app_keyboard_text_field.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_form_section.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Reminder title input with inline validation message.
 class ReminderTitleField extends StatelessWidget {

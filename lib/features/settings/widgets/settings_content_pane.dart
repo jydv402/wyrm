@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/features/network/network_info.dart';
-import 'package:wyrm_desk/features/settings/widgets/app_updates_section.dart';
-import 'package:wyrm_desk/features/settings/widgets/appearance_section.dart';
-import 'package:wyrm_desk/features/settings/widgets/clock_calendar_section.dart';
-import 'package:wyrm_desk/features/settings/widgets/data_backup_section.dart';
-import 'package:wyrm_desk/features/settings/widgets/display_section.dart';
-import 'package:wyrm_desk/features/settings/widgets/network_section.dart';
-import 'package:wyrm_desk/features/settings/widgets/reminders_section.dart';
-import 'package:wyrm_desk/features/settings/widgets/sharing_section.dart';
-import 'package:wyrm_desk/server/server_provider.dart';
-import 'package:wyrm_desk/server/web_server.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/features/network/network_info.dart';
+import 'package:wyrm/features/settings/widgets/app_updates_section.dart';
+import 'package:wyrm/features/settings/widgets/appearance_section.dart';
+import 'package:wyrm/features/settings/widgets/clock_calendar_section.dart';
+import 'package:wyrm/features/settings/widgets/data_backup_section.dart';
+import 'package:wyrm/features/settings/widgets/display_section.dart';
+import 'package:wyrm/features/settings/widgets/network_section.dart';
+import 'package:wyrm/features/settings/widgets/reminders_section.dart';
+import 'package:wyrm/features/settings/widgets/sharing_section.dart';
+import 'package:wyrm/server/server_provider.dart';
+import 'package:wyrm/server/web_server.dart';
 
 /// Scrollable content pane containing grouped Dusk Glass panels for each category.
 class SettingsContentPane extends ConsumerWidget {

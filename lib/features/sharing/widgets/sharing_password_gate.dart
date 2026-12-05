@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/sharing/sharing_auth.dart';
-import 'package:wyrm_desk/features/sharing/sharing_notifier.dart';
-import 'package:wyrm_desk/features/sharing/widgets/sharing_text_prompt_dialog.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/features/sharing/sharing_auth.dart';
+import 'package:wyrm/features/sharing/sharing_notifier.dart';
+import 'package:wyrm/features/sharing/widgets/sharing_text_prompt_dialog.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 /// Setup gate shown once storage access is granted but no sharing password is
 /// configured: the Web Remote and QR links stay locked until one is set.

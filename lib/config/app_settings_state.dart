@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/data/repositories/settings_repository.dart';
+import 'package:wyrm/data/repositories/settings_repository.dart';
 
 /// Immutable configuration model storing user preferences.
 class AppSettingsConfig {

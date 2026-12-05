@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
 
 import 'in_app_keyboard_controller.dart';
 import 'in_app_keyboard_scope.dart';

@@ -1,8 +1,8 @@
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/server/server_responses.dart';
-import 'package:wyrm_desk/server/server_section.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/server/server_responses.dart';
+import 'package:wyrm/server/server_section.dart';
 
 /// App settings' web remote surface: the settings REST route, the
 /// `set_settings` WebSocket command, and the `settings` snapshot slice.

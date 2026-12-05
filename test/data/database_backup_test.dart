@@ -4,16 +4,16 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/data/app_database.dart';
-import 'package:wyrm_desk/data/backup_file_service.dart';
-import 'package:wyrm_desk/data/database_service.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/tasks/task_model.dart';
-import 'package:wyrm_desk/features/tasks/tasks_state.dart';
-import 'package:wyrm_desk/features/calendar/calendar_state.dart';
-import 'package:wyrm_desk/features/habits/habits_state.dart';
-import 'package:wyrm_desk/features/display/display_state.dart';
+import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/data/backup_file_service.dart';
+import 'package:wyrm/data/database_service.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/tasks/task_model.dart';
+import 'package:wyrm/features/tasks/tasks_state.dart';
+import 'package:wyrm/features/calendar/calendar_state.dart';
+import 'package:wyrm/features/habits/habits_state.dart';
+import 'package:wyrm/features/display/display_state.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

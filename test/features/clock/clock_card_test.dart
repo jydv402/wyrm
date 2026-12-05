@@ -2,20 +2,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wyrm_desk/features/clock/clock_backdrop.dart';
-import 'package:wyrm_desk/features/clock/clock_backdrop_motion.dart';
-import 'package:wyrm_desk/features/clock/clock_card.dart';
-import 'package:wyrm_desk/features/clock/clock_date_line.dart';
-import 'package:wyrm_desk/features/clock/clock_provider.dart';
-import 'package:wyrm_desk/features/clock/clock_sun_countdown.dart';
-import 'package:wyrm_desk/features/clock/clock_face_analog.dart';
-import 'package:wyrm_desk/features/clock/clock_face_digital_medium.dart';
-import 'package:wyrm_desk/features/clock/clock_face_digital_small.dart';
-import 'package:wyrm_desk/widgets/top_pill_bar.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/widgets/bento_box.dart';
-import 'package:wyrm_desk/widgets/card_edit_button.dart';
+import 'package:wyrm/features/clock/clock_backdrop.dart';
+import 'package:wyrm/features/clock/clock_backdrop_motion.dart';
+import 'package:wyrm/features/clock/clock_card.dart';
+import 'package:wyrm/features/clock/clock_date_line.dart';
+import 'package:wyrm/features/clock/clock_provider.dart';
+import 'package:wyrm/features/clock/clock_sun_countdown.dart';
+import 'package:wyrm/features/clock/clock_face_analog.dart';
+import 'package:wyrm/features/clock/clock_face_digital_medium.dart';
+import 'package:wyrm/features/clock/clock_face_digital_small.dart';
+import 'package:wyrm/widgets/top_pill_bar.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/widgets/bento_box.dart';
+import 'package:wyrm/widgets/card_edit_button.dart';
 
 /// Test override for AppSettingsNotifier allowing fixed configuration and in-memory updates.
 class _TestAppSettingsNotifier extends AppSettingsNotifier {

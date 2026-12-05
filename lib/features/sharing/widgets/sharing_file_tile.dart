@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/sharing/sharing_mime.dart';
-import 'package:wyrm_desk/features/sharing/sharing_models.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/sharing/sharing_mime.dart';
+import 'package:wyrm/features/sharing/sharing_models.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Actions available on a file or folder row in [SharingBrowserBody].
 enum SharingEntryAction { open, shareQr, rename, move, delete }

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/data/repositories/card_layout_repository.dart';
-import 'package:wyrm_desk/widgets/card_edit_button.dart';
+import 'package:wyrm/data/repositories/card_layout_repository.dart';
+import 'package:wyrm/widgets/card_edit_button.dart';
 
 /// Available sizing dimensions for bento cards across the horizontal layout.
 enum CardSize {

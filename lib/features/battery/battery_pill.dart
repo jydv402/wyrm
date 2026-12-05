@@ -1,9 +1,9 @@
 import 'package:battery_plus/battery_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/battery/battery_provider.dart';
-import 'package:wyrm_desk/features/battery/battery_state.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/battery/battery_provider.dart';
+import 'package:wyrm/features/battery/battery_state.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Ambient Dusk Glass pill displaying current battery charge level and charging status.
 class BatteryPill extends ConsumerWidget {

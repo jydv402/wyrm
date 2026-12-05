@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/reminder/reminders_notifier.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/reminder/reminders_notifier.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Slim tappable banner prompting the user to grant notification permission.
 class ReminderPermissionBanner extends ConsumerWidget {

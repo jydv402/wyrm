@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_form_section.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_pill.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_form_section.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_pill.dart';
 
 /// Quick "schedule from now" chips (+5m, +15m, +30m, +1h).
 class ReminderOffsetChips extends StatelessWidget {

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:wyrm_desk/features/update_checker/models/update_info.dart';
+import 'package:wyrm/features/update_checker/models/update_info.dart';
 
 /// Orchestrates release discovery from GitHub and resolves download links.
 class UpdateCheckerService {

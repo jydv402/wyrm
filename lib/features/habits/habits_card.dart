@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/features/habits/habit_model.dart';
-import 'package:wyrm_desk/features/habits/habits_state.dart';
-import 'package:wyrm_desk/features/habits/widgets/habits_expanded_grid.dart';
-import 'package:wyrm_desk/features/habits/widgets/habits_small_view.dart';
-import 'package:wyrm_desk/routing/app_router.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_card_scaffold.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/features/habits/habit_model.dart';
+import 'package:wyrm/features/habits/habits_state.dart';
+import 'package:wyrm/features/habits/widgets/habits_expanded_grid.dart';
+import 'package:wyrm/features/habits/widgets/habits_small_view.dart';
+import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_card_scaffold.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
-export 'package:wyrm_desk/features/habits/habit_editor_screen.dart';
+export 'package:wyrm/features/habits/habit_editor_screen.dart';
 
 /// Dusk Glass Habits card with teal gradient, empty state matching the reference,
 /// header chevron navigation in Small mode, and responsive universal habit cards.

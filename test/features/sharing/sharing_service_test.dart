@@ -4,14 +4,14 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/data/repositories/settings_repository.dart';
-import 'package:wyrm_desk/features/sharing/sharing_auth.dart';
-import 'package:wyrm_desk/features/sharing/sharing_models.dart';
-import 'package:wyrm_desk/features/sharing/sharing_notifier.dart';
-import 'package:wyrm_desk/features/sharing/sharing_path.dart';
-import 'package:wyrm_desk/features/sharing/sharing_service.dart';
-import 'package:wyrm_desk/native/sharing_gateway.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/data/repositories/settings_repository.dart';
+import 'package:wyrm/features/sharing/sharing_auth.dart';
+import 'package:wyrm/features/sharing/sharing_models.dart';
+import 'package:wyrm/features/sharing/sharing_notifier.dart';
+import 'package:wyrm/features/sharing/sharing_path.dart';
+import 'package:wyrm/features/sharing/sharing_service.dart';
+import 'package:wyrm/native/sharing_gateway.dart';
 
 class _InMemorySettingsRepo implements SettingsRepository {
   AppSettingsConfig config;

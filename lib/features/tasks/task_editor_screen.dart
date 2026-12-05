@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/keyboard/two_pane_keyboard_scaffold.dart';
-import 'package:wyrm_desk/features/tasks/task_form_content.dart';
-import 'package:wyrm_desk/features/tasks/tasks_state.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/keyboard/two_pane_keyboard_scaffold.dart';
+import 'package:wyrm/features/tasks/task_form_content.dart';
+import 'package:wyrm/features/tasks/tasks_state.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Full-screen two-pane virtual keyboard task editor.
 class TaskEditorScreen extends ConsumerStatefulWidget {

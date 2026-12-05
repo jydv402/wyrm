@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
 
 /// Reusable single-line text prompt dialog for folder creation, renaming,
 /// root path editing, and sharing password configuration.

@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/features/clock/clock_provider.dart';
-import 'package:wyrm_desk/features/home/widgets/deck_row.dart';
-import 'package:wyrm_desk/features/network/network_modal.dart';
-import 'package:wyrm_desk/features/update_checker/presentation/update_checker_provider.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/top_pill_bar.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/features/clock/clock_provider.dart';
+import 'package:wyrm/features/home/widgets/deck_row.dart';
+import 'package:wyrm/features/network/network_modal.dart';
+import 'package:wyrm/features/update_checker/presentation/update_checker_provider.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/top_pill_bar.dart';
 
-export 'package:wyrm_desk/features/home/widgets/deck_row.dart';
+export 'package:wyrm/features/home/widgets/deck_row.dart';
 
 /// Consolidated full-screen ambient desk dashboard and application home page.
 ///

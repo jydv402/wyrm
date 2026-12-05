@@ -3,12 +3,12 @@ import 'dart:io';
 
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
-import 'package:wyrm_desk/features/sharing/sharing_auth.dart';
-import 'package:wyrm_desk/features/sharing/sharing_models.dart';
-import 'package:wyrm_desk/features/sharing/sharing_path.dart';
-import 'package:wyrm_desk/features/sharing/sharing_service.dart';
-import 'package:wyrm_desk/server/server_responses.dart';
-import 'package:wyrm_desk/server/server_section.dart';
+import 'package:wyrm/features/sharing/sharing_auth.dart';
+import 'package:wyrm/features/sharing/sharing_models.dart';
+import 'package:wyrm/features/sharing/sharing_path.dart';
+import 'package:wyrm/features/sharing/sharing_service.dart';
+import 'package:wyrm/server/server_responses.dart';
+import 'package:wyrm/server/server_section.dart';
 
 /// Local File Sharing feature's web remote surface: password auth, directory
 /// listing, streaming upload/download (with HTTP `Range` support), and CRUD

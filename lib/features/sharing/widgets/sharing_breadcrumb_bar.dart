@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Horizontal breadcrumb bar for navigating inside the active sharing root.
 class SharingBreadcrumbBar extends StatelessWidget {

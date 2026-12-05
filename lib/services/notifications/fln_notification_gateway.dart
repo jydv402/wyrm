@@ -8,10 +8,10 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/core/notifications/reminder_scheduler.dart';
-import 'package:wyrm_desk/data/app_database.dart';
-import 'package:wyrm_desk/services/notifications/notification_gateway.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/notifications/reminder_scheduler.dart';
+import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/services/notifications/notification_gateway.dart';
 
 /// Top-level background notification action handler invoked in a headless
 /// isolate when a user taps a shade action (`Cancel` / `Snooze 10m`) with

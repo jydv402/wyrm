@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/sharing/sharing_auth.dart';
-import 'package:wyrm_desk/features/sharing/sharing_models.dart';
-import 'package:wyrm_desk/features/sharing/sharing_path.dart';
-import 'package:wyrm_desk/features/sharing/sharing_service.dart';
-import 'package:wyrm_desk/features/sharing/sharing_state.dart';
-import 'package:wyrm_desk/native/sharing_gateway.dart';
-import 'package:wyrm_desk/services/clock_provider.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/sharing/sharing_auth.dart';
+import 'package:wyrm/features/sharing/sharing_models.dart';
+import 'package:wyrm/features/sharing/sharing_path.dart';
+import 'package:wyrm/features/sharing/sharing_service.dart';
+import 'package:wyrm/features/sharing/sharing_state.dart';
+import 'package:wyrm/native/sharing_gateway.dart';
+import 'package:wyrm/services/clock_provider.dart';
 
 /// App-scope authenticator for LAN file sharing.
 final sharingAuthServiceProvider = Provider<SharingAuthService>((ref) {

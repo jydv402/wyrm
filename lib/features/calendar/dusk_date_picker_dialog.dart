@@ -1,18 +1,18 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_actions.dart';
-import 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_day_grid.dart';
-import 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_header.dart';
-import 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_month_grid.dart';
-import 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_year_selector.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/features/calendar/widgets/date_picker/date_picker_actions.dart';
+import 'package:wyrm/features/calendar/widgets/date_picker/date_picker_day_grid.dart';
+import 'package:wyrm/features/calendar/widgets/date_picker/date_picker_header.dart';
+import 'package:wyrm/features/calendar/widgets/date_picker/date_picker_month_grid.dart';
+import 'package:wyrm/features/calendar/widgets/date_picker/date_picker_year_selector.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
 
-export 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_actions.dart';
-export 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_day_grid.dart';
-export 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_header.dart';
-export 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_month_grid.dart';
-export 'package:wyrm_desk/features/calendar/widgets/date_picker/date_picker_year_selector.dart';
+export 'package:wyrm/features/calendar/widgets/date_picker/date_picker_actions.dart';
+export 'package:wyrm/features/calendar/widgets/date_picker/date_picker_day_grid.dart';
+export 'package:wyrm/features/calendar/widgets/date_picker/date_picker_header.dart';
+export 'package:wyrm/features/calendar/widgets/date_picker/date_picker_month_grid.dart';
+export 'package:wyrm/features/calendar/widgets/date_picker/date_picker_year_selector.dart';
 
 /// Dusk Glass styled date picker dialog tailored to the desktop app.
 class DuskDatePickerDialog extends StatefulWidget {

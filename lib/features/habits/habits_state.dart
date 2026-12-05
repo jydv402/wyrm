@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/data/repositories/habit_repository.dart';
+import 'package:wyrm/data/repositories/habit_repository.dart';
 
 import 'habit_model.dart';
 

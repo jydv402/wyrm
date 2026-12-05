@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:clock/clock.dart';
-import 'package:wyrm_desk/features/sharing/sharing_mime.dart';
-import 'package:wyrm_desk/features/sharing/sharing_models.dart';
-import 'package:wyrm_desk/features/sharing/sharing_path.dart';
+import 'package:wyrm/features/sharing/sharing_mime.dart';
+import 'package:wyrm/features/sharing/sharing_models.dart';
+import 'package:wyrm/features/sharing/sharing_path.dart';
 
 /// Stateless filesystem engine backing `@sharing/` reads, writes, and streaming.
 ///

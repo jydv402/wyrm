@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/tasks/task_model.dart';
-import 'package:wyrm_desk/features/tasks/widgets/task_row.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_card_scaffold.dart';
+import 'package:wyrm/features/tasks/task_model.dart';
+import 'package:wyrm/features/tasks/widgets/task_row.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_card_scaffold.dart';
 
 /// Compact Small layout: screenshot-matching empty state or glass task checklist.
 class TasksSmallLayout extends StatelessWidget {

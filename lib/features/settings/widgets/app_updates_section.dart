@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/settings/settings_page.dart';
-import 'package:wyrm_desk/features/update_checker/presentation/update_checker_provider.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/settings/settings_page.dart';
+import 'package:wyrm/features/update_checker/presentation/update_checker_provider.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
 
 /// Section 6: App Updates panel.
 class AppUpdatesSection extends ConsumerWidget {

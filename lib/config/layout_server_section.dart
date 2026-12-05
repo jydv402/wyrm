@@ -1,8 +1,8 @@
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/server/server_responses.dart';
-import 'package:wyrm_desk/server/server_section.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/server/server_responses.dart';
+import 'package:wyrm/server/server_section.dart';
 
 /// Dashboard layout's web remote surface: card sizing and scroll-to-card
 /// REST routes, the `set_layout` / `scroll_to_card` WebSocket commands, and

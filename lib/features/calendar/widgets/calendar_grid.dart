@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/features/calendar/calendar_state.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/calendar/calendar_state.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// 7-column calendar grid with rounded day tiles matching the screenshot.
 class CalendarGrid extends ConsumerWidget {

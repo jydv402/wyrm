@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/reminder/reminder_format.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_form_section.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_pill.dart';
+import 'package:wyrm/features/reminder/reminder_format.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_form_section.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_pill.dart';
 
 /// One-time reminder date picker (Today / Tomorrow / calendar picker).
 class ReminderDateSelector extends StatelessWidget {

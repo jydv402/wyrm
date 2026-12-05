@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/calendar/widgets/form/milestone_date_selector.dart';
-import 'package:wyrm_desk/features/keyboard/in_app_keyboard_text_field.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/calendar/widgets/form/milestone_date_selector.dart';
+import 'package:wyrm/features/keyboard/in_app_keyboard_text_field.dart';
+import 'package:wyrm/theme/theme.dart';
 
-export 'package:wyrm_desk/features/calendar/widgets/form/milestone_date_selector.dart';
-export 'package:wyrm_desk/features/calendar/widgets/form/milestone_preview_tile.dart';
+export 'package:wyrm/features/calendar/widgets/form/milestone_date_selector.dart';
+export 'package:wyrm/features/calendar/widgets/form/milestone_preview_tile.dart';
 
 /// Reusable form content for creating and editing calendar milestones in Dusk Glass style.
 class MilestoneFormContent extends StatelessWidget {

@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/features/reminder/active_alarm_state.dart';
-import 'package:wyrm_desk/features/reminder/reminders_notifier.dart';
-import 'package:wyrm_desk/native/alarm_audio_gateway.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/features/reminder/active_alarm_state.dart';
+import 'package:wyrm/features/reminder/reminders_notifier.dart';
+import 'package:wyrm/native/alarm_audio_gateway.dart';
 
-export 'package:wyrm_desk/features/reminder/active_alarm_state.dart';
+export 'package:wyrm/features/reminder/active_alarm_state.dart';
 
 /// Manages the currently ringing full-screen alarm and native chime/wake state.
 class ActiveAlarmNotifier extends Notifier<ActiveAlarmState?> {

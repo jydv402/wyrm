@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/reminder/active_alarm_state.dart';
-import 'package:wyrm_desk/features/reminder/widgets/alarm/alarm_action_button.dart';
-import 'package:wyrm_desk/features/reminder/widgets/alarm/alarm_reminder_card.dart';
-import 'package:wyrm_desk/features/reminder/widgets/alarm/alarm_status_header.dart';
+import 'package:wyrm/features/reminder/active_alarm_state.dart';
+import 'package:wyrm/features/reminder/widgets/alarm/alarm_action_button.dart';
+import 'package:wyrm/features/reminder/widgets/alarm/alarm_reminder_card.dart';
+import 'package:wyrm/features/reminder/widgets/alarm/alarm_status_header.dart';
 
 /// Two-pane alarm layout used on wide (tablet) screens.
 class AlarmWideLayout extends StatelessWidget {

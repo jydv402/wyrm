@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wyrm_desk/core/notifications/deterministic_id.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/core/notifications/reminder_scheduler.dart';
+import 'package:wyrm/core/notifications/deterministic_id.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/notifications/reminder_scheduler.dart';
 
 void main() {
   group('ReminderRecurrence & ReminderItem', () {

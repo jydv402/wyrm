@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/core/notifications/reminder_scheduler.dart';
-import 'package:wyrm_desk/services/notifications/fln_notification_gateway.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/notifications/reminder_scheduler.dart';
+import 'package:wyrm/services/notifications/fln_notification_gateway.dart';
 
 /// Notification tap or shade action event forwarded by [NotificationGateway].
 class NotificationTapEvent {

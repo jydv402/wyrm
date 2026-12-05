@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:wyrm_desk/core/notifications/deterministic_id.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/notifications/deterministic_id.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
 
 /// Immutable notification schedule item produced by [ReminderScheduler].
 class ScheduledReminderRequest {

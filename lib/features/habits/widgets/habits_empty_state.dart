@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_card_scaffold.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_card_scaffold.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 /// Empty state matching the reference screenshot: sprout circle, title, subtitle, "+ Add a habit".
 class HabitsEmptyState extends StatelessWidget {

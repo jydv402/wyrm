@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/reminder/reminders_notifier.dart';
-import 'package:wyrm_desk/services/notifications/notification_gateway.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/features/reminder/reminders_notifier.dart';
+import 'package:wyrm/services/notifications/notification_gateway.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 /// Card summarizing notification and exact-alarm permission status.
 class ReminderPermissionStatusCard extends ConsumerWidget {

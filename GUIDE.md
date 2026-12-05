@@ -120,7 +120,7 @@ sends intents back. All authoritative mutation happens in Riverpod notifiers on 
 ## 4. Repository structure
 
 ```
-wyrm_desk/
+wyrm/
 ├── GUIDE.md                     ← you are here
 ├── README.md                    (default Flutter boilerplate - uninformative)
 ├── REFERENCE_STATE.md           ⚠️ STALE (describes SQLite/LWW/auth design that was not built)
@@ -226,7 +226,7 @@ wyrm_desk/
 ```
 
 **Import convention:** there are **no barrel files**. Imports name real files
-(`package:wyrm_desk/features/habits/habits_card.dart`). Dependency rules:
+(`package:wyrm/features/habits/habits_card.dart`). Dependency rules:
 
 - `features/` never imports other `features/` (home is the shell exception).
 - `widgets/` is a design system - it must not import `config/` or `features/`;

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/reminder/reminder_filter.dart';
-import 'package:wyrm_desk/features/reminder/reminders_notifier.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_pill.dart';
+import 'package:wyrm/features/reminder/reminder_filter.dart';
+import 'package:wyrm/features/reminder/reminders_notifier.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_pill.dart';
 
 /// Row of filter pills switching the reminder list between All/Active/Recurring.
 class ReminderFilterPills extends ConsumerWidget {

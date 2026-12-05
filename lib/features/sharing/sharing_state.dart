@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/sharing/sharing_models.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/sharing/sharing_models.dart';
 
 /// Immutable UI and server coordination state for `@sharing/`.
 @immutable

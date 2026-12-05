@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:battery_plus/battery_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/features/battery/battery_state.dart';
+import 'package:wyrm/features/battery/battery_state.dart';
 
 /// Contract for battery operations to allow easy mocking and testing.
 abstract class BatteryService {

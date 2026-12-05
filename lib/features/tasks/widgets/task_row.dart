@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/tasks/task_model.dart';
-import 'package:wyrm_desk/features/tasks/tasks_state.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_pill.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/tasks/task_model.dart';
+import 'package:wyrm/features/tasks/tasks_state.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_pill.dart';
 
 /// Single Dusk Glass task item row with circular check toggle and priority pill.
 class TaskRow extends ConsumerWidget {

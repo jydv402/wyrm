@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/habits/habit_model.dart';
-import 'package:wyrm_desk/features/habits/habits_state.dart';
-import 'package:wyrm_desk/features/habits/widgets/form/habit_icon_picker.dart';
-import 'package:wyrm_desk/features/habits/widgets/habit_heatmap.dart';
-import 'package:wyrm_desk/features/habits/widgets/habit_week_dots.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/features/habits/habit_model.dart';
+import 'package:wyrm/features/habits/habits_state.dart';
+import 'package:wyrm/features/habits/widgets/form/habit_icon_picker.dart';
+import 'package:wyrm/features/habits/widgets/habit_heatmap.dart';
+import 'package:wyrm/features/habits/widgets/habit_week_dots.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 /// The Universal Habit Card matching the new layout specification:
 /// - Top Banner: Glyph + Habit Name on left; Streak pill + Complete action +

@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
 
 /// Immutable snapshot of an actively ringing reminder alarm or preview.
 @immutable

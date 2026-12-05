@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/features/reminder/active_alarm_provider.dart';
-import 'package:wyrm_desk/features/reminder/reminder_payload.dart';
-import 'package:wyrm_desk/features/reminder/reminder_state.dart';
-import 'package:wyrm_desk/server/server_responses.dart';
-import 'package:wyrm_desk/server/server_section.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/features/reminder/active_alarm_provider.dart';
+import 'package:wyrm/features/reminder/reminder_payload.dart';
+import 'package:wyrm/features/reminder/reminder_state.dart';
+import 'package:wyrm/server/server_responses.dart';
+import 'package:wyrm/server/server_section.dart';
 
 /// Reminders feature's web remote surface: reminder CRUD and alarm control
 /// REST routes, `reminder_*` WebSocket commands, and the `reminders` /

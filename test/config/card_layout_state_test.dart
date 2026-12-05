@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
+import 'package:wyrm/config/card_layout_state.dart';
 
 void main() {
   group('CardLayoutConfig serialization', () {

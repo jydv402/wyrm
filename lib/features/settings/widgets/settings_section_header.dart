@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Glacier icon badge with bold title and muted subtitle used atop each panel.
 class SettingsSectionHeader extends StatelessWidget {

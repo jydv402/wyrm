@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/clock/clock_face_analog.dart';
-import 'package:wyrm_desk/features/clock/clock_face_digital_medium.dart';
+import 'package:wyrm/features/clock/clock_face_analog.dart';
+import 'package:wyrm/features/clock/clock_face_digital_medium.dart';
 
 /// Fullscreen companion: the analogue dial, a hairline seam, the digital time.
 class ClockFullscreenView extends StatelessWidget {

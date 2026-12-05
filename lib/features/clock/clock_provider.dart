@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
+import 'package:wyrm/config/app_settings_state.dart';
 
 /// Live wall-clock time, ticking once a second.
 ///

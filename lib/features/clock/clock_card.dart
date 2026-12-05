@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/features/clock/clock_backdrop.dart';
-import 'package:wyrm_desk/features/clock/clock_date_line.dart';
-import 'package:wyrm_desk/features/clock/clock_face_digital_medium.dart';
-import 'package:wyrm_desk/features/clock/clock_face_digital_small.dart';
-import 'package:wyrm_desk/features/clock/clock_fullscreen_view.dart';
-import 'package:wyrm_desk/features/clock/clock_provider.dart';
-import 'package:wyrm_desk/features/clock/clock_sun_countdown.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/bento_box.dart';
-import 'package:wyrm_desk/widgets/dusk_card_scaffold.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/features/clock/clock_backdrop.dart';
+import 'package:wyrm/features/clock/clock_date_line.dart';
+import 'package:wyrm/features/clock/clock_face_digital_medium.dart';
+import 'package:wyrm/features/clock/clock_face_digital_small.dart';
+import 'package:wyrm/features/clock/clock_fullscreen_view.dart';
+import 'package:wyrm/features/clock/clock_provider.dart';
+import 'package:wyrm/features/clock/clock_sun_countdown.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/bento_box.dart';
+import 'package:wyrm/widgets/dusk_card_scaffold.dart';
 
 /// The clock card: one frame, four size tiers, one drifting day photograph.
 ///

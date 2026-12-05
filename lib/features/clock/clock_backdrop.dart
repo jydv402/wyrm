@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/clock/clock_backdrop_motion.dart';
-import 'package:wyrm_desk/features/clock/clock_palette.dart';
+import 'package:wyrm/features/clock/clock_backdrop_motion.dart';
+import 'package:wyrm/features/clock/clock_palette.dart';
 
 /// Native size of the five `assets/card_bg/clock/clock_*.png` photographs.
 const int _photoWidth = 3168;

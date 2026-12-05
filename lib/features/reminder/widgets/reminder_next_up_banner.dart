@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/features/reminder/reminder_format.dart';
-import 'package:wyrm_desk/features/reminder/widgets/reminder_next_up_content.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/features/reminder/reminder_format.dart';
+import 'package:wyrm/features/reminder/widgets/reminder_next_up_content.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Plum Dusk Glass banner displaying the next scheduled alarm countdown.
 class ReminderNextUpBanner extends StatelessWidget {

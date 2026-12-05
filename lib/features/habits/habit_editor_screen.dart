@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/features/habits/habit_form_content.dart';
-import 'package:wyrm_desk/features/habits/habit_model.dart';
-import 'package:wyrm_desk/features/habits/habits_card.dart';
-import 'package:wyrm_desk/features/habits/habits_state.dart';
-import 'package:wyrm_desk/features/habits/widgets/universal_habit_card.dart';
-import 'package:wyrm_desk/features/keyboard/two_pane_keyboard_scaffold.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/features/habits/habit_form_content.dart';
+import 'package:wyrm/features/habits/habit_model.dart';
+import 'package:wyrm/features/habits/habits_card.dart';
+import 'package:wyrm/features/habits/habits_state.dart';
+import 'package:wyrm/features/habits/widgets/universal_habit_card.dart';
+import 'package:wyrm/features/keyboard/two_pane_keyboard_scaffold.dart';
 
 /// Full-screen two-pane habit editor screen.
 class HabitEditorScreen extends ConsumerStatefulWidget {

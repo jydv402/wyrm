@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/core/date_names.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/core/date_names.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Target date selection row for milestone creation and editing.
 class MilestoneDateSelector extends StatelessWidget {

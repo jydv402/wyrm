@@ -1,13 +1,13 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/data/app_database.dart';
-import 'package:wyrm_desk/data/database_service.dart';
-import 'package:wyrm_desk/features/settings/widgets/setting_row.dart';
-import 'package:wyrm_desk/features/settings/widgets/settings_section_header.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/data/database_service.dart';
+import 'package:wyrm/features/settings/widgets/setting_row.dart';
+import 'package:wyrm/features/settings/widgets/settings_section_header.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
 
 /// Section 5: Data & Backups panel.
 class DataBackupSection extends ConsumerWidget {

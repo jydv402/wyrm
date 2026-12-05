@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Labeled form section used throughout the reminder editor.
 class ReminderFormSection extends StatelessWidget {

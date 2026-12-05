@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/calendar/calendar_state.dart';
-import 'package:wyrm_desk/features/calendar/dusk_date_picker_dialog.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/features/calendar/calendar_state.dart';
+import 'package:wyrm/features/calendar/dusk_date_picker_dialog.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 /// Top Date Banner Bar matching reference screenshot:
 /// Left: [Sat, Sep 19 • Day 262/365 · Year 72%]

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Nightstand amber: the only colour on the pitch-black tier.
 const Color _amber = Color(0xFFFF9500);

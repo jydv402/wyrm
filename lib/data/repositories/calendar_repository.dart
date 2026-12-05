@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/data/app_database.dart';
-import 'package:wyrm_desk/features/calendar/calendar_model.dart';
+import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/features/calendar/calendar_model.dart';
 
 /// Single write path and data persistence repository for calendar milestones.
 class CalendarRepository {

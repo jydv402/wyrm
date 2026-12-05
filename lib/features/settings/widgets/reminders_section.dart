@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/features/reminder/active_alarm_provider.dart';
-import 'package:wyrm_desk/features/reminder/reminders_notifier.dart';
-import 'package:wyrm_desk/features/settings/widgets/setting_row.dart';
-import 'package:wyrm_desk/features/settings/widgets/settings_section_header.dart';
-import 'package:wyrm_desk/services/clock_provider.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_pill.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/features/reminder/active_alarm_provider.dart';
+import 'package:wyrm/features/reminder/reminders_notifier.dart';
+import 'package:wyrm/features/settings/widgets/setting_row.dart';
+import 'package:wyrm/features/settings/widgets/settings_section_header.dart';
+import 'package:wyrm/services/clock_provider.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/widgets/dusk_glass_pill.dart';
 
 /// Settings panel for reminder notification permissions, exact alarm timing,
 /// and live full-screen alarm overlay previewing.

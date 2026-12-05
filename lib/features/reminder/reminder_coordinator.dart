@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/core/notifications/deterministic_id.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/core/notifications/reminder_scheduler.dart';
-import 'package:wyrm_desk/features/clock/clock_provider.dart';
-import 'package:wyrm_desk/features/reminder/active_alarm_provider.dart';
-import 'package:wyrm_desk/features/reminder/reminders_notifier.dart';
-import 'package:wyrm_desk/services/clock_provider.dart';
-import 'package:wyrm_desk/services/notifications/fln_notification_gateway.dart';
-import 'package:wyrm_desk/services/notifications/notification_gateway.dart';
+import 'package:wyrm/core/notifications/deterministic_id.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/notifications/reminder_scheduler.dart';
+import 'package:wyrm/features/clock/clock_provider.dart';
+import 'package:wyrm/features/reminder/active_alarm_provider.dart';
+import 'package:wyrm/features/reminder/reminders_notifier.dart';
+import 'package:wyrm/services/clock_provider.dart';
+import 'package:wyrm/services/notifications/fln_notification_gateway.dart';
+import 'package:wyrm/services/notifications/notification_gateway.dart';
 
 /// Root coordinator bridging live clock ticks, notification gateway actions,
 /// app lifecycle resume, and the active alarm overlay.

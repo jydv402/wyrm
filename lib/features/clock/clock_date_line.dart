@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/features/clock/clock_palette.dart';
-import 'package:wyrm_desk/features/clock/clock_provider.dart';
+import 'package:wyrm/features/clock/clock_palette.dart';
+import 'package:wyrm/features/clock/clock_provider.dart';
 
 /// Clean, quiet date readout positioned at the top of the clock card across all tiers.
 class ClockDateLine extends ConsumerWidget {

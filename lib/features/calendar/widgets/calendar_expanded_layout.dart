@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/calendar/calendar_state.dart';
-import 'package:wyrm_desk/features/calendar/widgets/calendar_month_view.dart';
-import 'package:wyrm_desk/features/calendar/widgets/milestone_tile.dart';
-import 'package:wyrm_desk/routing/app_router.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/calendar/calendar_state.dart';
+import 'package:wyrm/features/calendar/widgets/calendar_month_view.dart';
+import 'package:wyrm/features/calendar/widgets/milestone_tile.dart';
+import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
-export 'package:wyrm_desk/features/calendar/milestone_editor_screen.dart';
+export 'package:wyrm/features/calendar/milestone_editor_screen.dart';
 
 /// Dual-pane expanded view for Medium and Fullscreen modes.
 class CalendarExpandedLayout extends ConsumerWidget {

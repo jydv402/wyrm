@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/core/notifications/reminder_scheduler.dart';
-import 'package:wyrm_desk/features/reminder/reminder_filter.dart';
-import 'package:wyrm_desk/services/notifications/notification_gateway.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/notifications/reminder_scheduler.dart';
+import 'package:wyrm/features/reminder/reminder_filter.dart';
+import 'package:wyrm/services/notifications/notification_gateway.dart';
 
 /// Immutable snapshot of reminder schedules, permission status, and view filter.
 @immutable

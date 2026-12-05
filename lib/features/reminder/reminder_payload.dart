@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
 
 /// Minimum snooze duration accepted from remote clients (in minutes).
 const int minSnoozeMinutes = 1;

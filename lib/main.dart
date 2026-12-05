@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/features/reminder/reminder_coordinator.dart';
-import 'package:wyrm_desk/features/reminder/widgets/alarm_ring_overlay.dart';
-import 'package:wyrm_desk/routing/app_router.dart';
-import 'package:wyrm_desk/server/server_provider.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/features/reminder/reminder_coordinator.dart';
+import 'package:wyrm/features/reminder/widgets/alarm_ring_overlay.dart';
+import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/server/server_provider.dart';
+import 'package:wyrm/theme/theme.dart';
 
 void main() {
   runApp(const ProviderScope(child: WyrmDeskApp()));

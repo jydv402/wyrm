@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/data/app_database.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/data/app_database.dart';
 
 /// Single write path and data persistence repository for reminder items.
 class ReminderRepository {

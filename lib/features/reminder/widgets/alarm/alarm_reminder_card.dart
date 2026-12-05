@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/features/reminder/active_alarm_state.dart';
-import 'package:wyrm_desk/features/reminder/reminder_format.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_pill.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/features/reminder/active_alarm_state.dart';
+import 'package:wyrm/features/reminder/reminder_format.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/widgets/dusk_glass_pill.dart';
 
 /// Dusk Glass panel showing the ringing reminder's title, recurrence, and time.
 class AlarmReminderCard extends StatelessWidget {

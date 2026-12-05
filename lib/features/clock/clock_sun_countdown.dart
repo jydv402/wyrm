@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/features/clock/clock_palette.dart';
-import 'package:wyrm_desk/features/clock/clock_provider.dart';
+import 'package:wyrm/features/clock/clock_palette.dart';
+import 'package:wyrm/features/clock/clock_provider.dart';
 
 /// Column displaying remaining daylight/day hours and the 'left today' indicator.
 class ClockSunCountdown extends ConsumerWidget {

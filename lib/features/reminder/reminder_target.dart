@@ -1,5 +1,5 @@
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/core/notifications/reminder_scheduler.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/core/notifications/reminder_scheduler.dart';
 
 /// Pure target-schedule resolution output for the reminder editor form and
 /// live preview card.

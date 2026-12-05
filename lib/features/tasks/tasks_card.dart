@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/features/tasks/tasks_state.dart';
-import 'package:wyrm_desk/features/tasks/widgets/tasks_expanded_layout.dart';
-import 'package:wyrm_desk/features/tasks/widgets/tasks_small_layout.dart';
-import 'package:wyrm_desk/routing/app_router.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_card_scaffold.dart';
-import 'package:wyrm_desk/widgets/dusk_image_backdrop.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/features/tasks/tasks_state.dart';
+import 'package:wyrm/features/tasks/widgets/tasks_expanded_layout.dart';
+import 'package:wyrm/features/tasks/widgets/tasks_small_layout.dart';
+import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_card_scaffold.dart';
+import 'package:wyrm/widgets/dusk_image_backdrop.dart';
 
-export 'package:wyrm_desk/features/tasks/task_editor_screen.dart';
+export 'package:wyrm/features/tasks/task_editor_screen.dart';
 
 /// Dusk Glass Tasks card with rust/ember gradient, empty state matching the screenshot,
 /// and interactive task checklist with priority pills.

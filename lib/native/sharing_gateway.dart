@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
+import 'package:wyrm/config/app_settings_state.dart';
 
 /// Platform boundary for Android shared storage access, external file viewing,
 /// and SAF document import into the Unified Shared Folder.

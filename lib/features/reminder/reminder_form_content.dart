@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/features/reminder/reminder_target.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_date_selector.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_edit_controls.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_offset_chips.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_recurrence_selector.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_time_selector.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_title_field.dart';
-import 'package:wyrm_desk/features/reminder/widgets/form/reminder_weekday_selector.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/features/reminder/reminder_target.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_date_selector.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_edit_controls.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_offset_chips.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_recurrence_selector.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_time_selector.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_title_field.dart';
+import 'package:wyrm/features/reminder/widgets/form/reminder_weekday_selector.dart';
 
-export 'package:wyrm_desk/features/reminder/reminder_target.dart';
-export 'package:wyrm_desk/features/reminder/widgets/reminder_preview_card.dart';
+export 'package:wyrm/features/reminder/reminder_target.dart';
+export 'package:wyrm/features/reminder/widgets/reminder_preview_card.dart';
 
 /// Reusable Dusk Glass Plum form body for creating and editing reminders.
 class ReminderFormContent extends StatelessWidget {

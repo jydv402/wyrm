@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/features/habits/habit_model.dart';
-import 'package:wyrm_desk/features/habits/habits_state.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/features/habits/habit_model.dart';
+import 'package:wyrm/features/habits/habits_state.dart';
 
 /// 7-day rectangular pill completion matrix representing the current week.
 class HabitWeekDots extends ConsumerWidget {

@@ -1,11 +1,11 @@
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/data/repositories/reminder_repository.dart';
-import 'package:wyrm_desk/features/reminder/reminder_filter.dart';
-import 'package:wyrm_desk/features/reminder/reminder_state.dart';
-import 'package:wyrm_desk/services/clock_provider.dart';
-import 'package:wyrm_desk/services/notifications/notification_gateway.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/data/repositories/reminder_repository.dart';
+import 'package:wyrm/features/reminder/reminder_filter.dart';
+import 'package:wyrm/features/reminder/reminder_state.dart';
+import 'package:wyrm/services/clock_provider.dart';
+import 'package:wyrm/services/notifications/notification_gateway.dart';
 
 /// Manages reactive reminder state, repository persistence, permissions, and
 /// OS notification synchronization.

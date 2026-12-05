@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/theme/theme.dart';
 
 /// Well-tinted setting row that stacks label and control on narrow widths.
 class SettingRow extends StatelessWidget {

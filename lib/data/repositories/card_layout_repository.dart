@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/data/app_database.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/data/app_database.dart';
 
 /// Single write path and data persistence repository for dashboard card layout.
 class CardLayoutRepository {

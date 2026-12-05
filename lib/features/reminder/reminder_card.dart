@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/core/notifications/reminder_model.dart';
-import 'package:wyrm_desk/features/clock/clock_provider.dart';
-import 'package:wyrm_desk/features/reminder/reminder_editor_screen.dart';
-import 'package:wyrm_desk/features/reminder/reminders_notifier.dart';
-import 'package:wyrm_desk/features/reminder/widgets/reminder_card_fullscreen.dart';
-import 'package:wyrm_desk/features/reminder/widgets/reminder_card_list.dart';
-import 'package:wyrm_desk/routing/app_router.dart';
-import 'package:wyrm_desk/services/clock_provider.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_card_scaffold.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/core/notifications/reminder_model.dart';
+import 'package:wyrm/features/clock/clock_provider.dart';
+import 'package:wyrm/features/reminder/reminder_editor_screen.dart';
+import 'package:wyrm/features/reminder/reminders_notifier.dart';
+import 'package:wyrm/features/reminder/widgets/reminder_card_fullscreen.dart';
+import 'package:wyrm/features/reminder/widgets/reminder_card_list.dart';
+import 'package:wyrm/routing/app_router.dart';
+import 'package:wyrm/services/clock_provider.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_card_scaffold.dart';
 
 /// Dusk Glass Plum Reminders card displaying next-up countdowns and alarms
 /// across [CardSize.small], [CardSize.medium], and [CardSize.fullscreen].

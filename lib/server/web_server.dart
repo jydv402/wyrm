@@ -10,11 +10,11 @@ import 'package:shelf_router/shelf_router.dart';
 import 'package:shelf_web_socket/shelf_web_socket.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
-import 'package:wyrm_desk/data/app_database.dart';
-import 'package:wyrm_desk/features/network/network_info.dart';
-import 'package:wyrm_desk/features/network/network_server_section.dart';
-import 'package:wyrm_desk/server/server_responses.dart';
-import 'package:wyrm_desk/server/server_section.dart';
+import 'package:wyrm/data/app_database.dart';
+import 'package:wyrm/features/network/network_info.dart';
+import 'package:wyrm/features/network/network_server_section.dart';
+import 'package:wyrm/server/server_responses.dart';
+import 'package:wyrm/server/server_section.dart';
 
 /// Embedded Shelf HTTP and WebSocket transport hosting the remote web companion.
 ///

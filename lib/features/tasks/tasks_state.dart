@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/data/repositories/task_repository.dart';
+import 'package:wyrm/data/repositories/task_repository.dart';
 
 import 'task_model.dart';
 

@@ -1,16 +1,16 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/network/network_info.dart';
-import 'package:wyrm_desk/features/sharing/sharing_mime.dart';
-import 'package:wyrm_desk/features/sharing/sharing_notifier.dart';
-import 'package:wyrm_desk/features/sharing/widgets/sharing_password_gate.dart';
-import 'package:wyrm_desk/features/sharing/widgets/sharing_permission_gate.dart';
-import 'package:wyrm_desk/features/sharing/widgets/sharing_qr_dialog.dart';
-import 'package:wyrm_desk/server/server_provider.dart';
-import 'package:wyrm_desk/server/web_server.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_button.dart';
+import 'package:wyrm/features/network/network_info.dart';
+import 'package:wyrm/features/sharing/sharing_mime.dart';
+import 'package:wyrm/features/sharing/sharing_notifier.dart';
+import 'package:wyrm/features/sharing/widgets/sharing_password_gate.dart';
+import 'package:wyrm/features/sharing/widgets/sharing_permission_gate.dart';
+import 'package:wyrm/features/sharing/widgets/sharing_qr_dialog.dart';
+import 'package:wyrm/server/server_provider.dart';
+import 'package:wyrm/server/web_server.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_button.dart';
 
 /// Compact summary body for [SharingCard] when rendered in [CardSize.small].
 class SharingSmallBody extends ConsumerWidget {

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm_desk/features/habits/habit_model.dart';
-import 'package:wyrm_desk/features/habits/widgets/form/habit_icon_picker.dart';
-import 'package:wyrm_desk/features/keyboard/in_app_keyboard_text_field.dart';
-import 'package:wyrm_desk/theme/theme.dart';
+import 'package:wyrm/features/habits/habit_model.dart';
+import 'package:wyrm/features/habits/widgets/form/habit_icon_picker.dart';
+import 'package:wyrm/features/keyboard/in_app_keyboard_text_field.dart';
+import 'package:wyrm/theme/theme.dart';
 
-export 'package:wyrm_desk/features/habits/widgets/form/habit_icon_picker.dart';
+export 'package:wyrm/features/habits/widgets/form/habit_icon_picker.dart';
 
 /// Reusable, adaptive form content for creating and editing habits.
 class HabitFormContent extends StatelessWidget {

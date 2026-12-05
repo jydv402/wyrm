@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wyrm_desk/config/app_settings_state.dart';
-import 'package:wyrm_desk/config/card_layout_state.dart';
-import 'package:wyrm_desk/features/display/display_state.dart';
-import 'package:wyrm_desk/features/settings/widgets/setting_row.dart';
-import 'package:wyrm_desk/features/settings/widgets/settings_section_header.dart';
-import 'package:wyrm_desk/theme/theme.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_panel.dart';
-import 'package:wyrm_desk/widgets/dusk_glass_pill.dart';
+import 'package:wyrm/config/app_settings_state.dart';
+import 'package:wyrm/config/card_layout_state.dart';
+import 'package:wyrm/features/display/display_state.dart';
+import 'package:wyrm/features/settings/widgets/setting_row.dart';
+import 'package:wyrm/features/settings/widgets/settings_section_header.dart';
+import 'package:wyrm/theme/theme.dart';
+import 'package:wyrm/widgets/dusk_glass_panel.dart';
+import 'package:wyrm/widgets/dusk_glass_pill.dart';
 
 /// Section 1: Display & Brightness panel.
 class DisplaySection extends ConsumerWidget {
