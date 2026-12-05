@@ -1,0 +1,18 @@
+# Tests that were already failing before the Flutter remote migration started.
+# One full test name per line, exactly as reported by `flutter test`.
+# The migration must not add failures to this list. Remove a line when the test
+# is fixed, and tool/check_test_baseline.dart will tell you it is stale.
+#
+# Fixed by deleting the Vue remote (Phase B/E):
+ShelfWebServer REST and WebSocket tests GET /vue.global.prod.js serves bundled Vue 3 runtime
+ShelfWebServer REST and WebSocket tests Redesigned assets/web files contain required components and styling
+#
+# Phone-width layout failures, fixed in Phase C:
+2-Pane Editor Navigation Trigger Tests HabitsCard opens TwoPaneKeyboardScaffold by default
+2-Pane Editor Navigation Trigger Tests TasksCard opens TwoPaneKeyboardScaffold by default
+CalendarCard Widget Travel button opens date picker dialog with TRAVEL button
+DuskDatePickerDialog Year Scrolling toggles to year mode and displays dynamically windowed years
+HabitsCard Widget renders Fullscreen vertically scrollable 2-row grid without overflow
+HabitsCard Widget renders Small carousel layout with active habit details and week strip
+InAppKeyboardWidget UI Tests renders virtual keyboard and types into scoped text field
+TwoPaneKeyboardScaffold Component renders 40/60 split with form on left and preview on right
