@@ -206,7 +206,12 @@ class RemoteConnectionNotifier extends Notifier<RemoteConnectionState> {
       ref.read(habitsProvider.notifier).applyRemote(store.habits);
     }
     if (snapshot.reminders != null) {
-      ref.read(remindersProvider.notifier).applyRemote(store.reminders);
+      ref
+          .read(remindersProvider.notifier)
+          .applyRemote(
+            store.reminders,
+            permissions: snapshot.reminderPermissions,
+          );
     }
     if (snapshot.brightness != null) {
       ref.read(displayProvider.notifier).applyRemote(store.brightness);

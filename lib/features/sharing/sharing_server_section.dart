@@ -68,6 +68,7 @@ class SharingServerSection implements ServerSection {
       'has_permission': getHasPermission(),
       'root_path': getRootPath(),
       'locked': true,
+      'has_password': auth.hasPassword,
       'revision': getRevision(),
     },
   };

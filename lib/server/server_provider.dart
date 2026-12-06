@@ -115,6 +115,28 @@ final webServerProvider = Provider<ShelfWebServer>((ref) {
         onSetStartWeekOnMonday: (startMon) {
           ref.read(appSettingsProvider.notifier).setStartWeekOnMonday(startMon);
         },
+        onSetTextScaleRange: ({min, max}) {
+          ref
+              .read(appSettingsProvider.notifier)
+              .setTextScaleRange(min: min, max: max);
+        },
+        onSetAutoUpdateChecks: (enabled) {
+          ref.read(appSettingsProvider.notifier).setAutoUpdateChecks(enabled);
+        },
+        onSetGithubRepo: (repo) {
+          ref.read(appSettingsProvider.notifier).setGithubRepo(repo);
+        },
+        onSetSharingRootPath: (path) {
+          ref.read(appSettingsProvider.notifier).setSharingRootPath(path);
+        },
+        onSetSharingAllowDeviceBrowse: (allow) {
+          ref
+              .read(appSettingsProvider.notifier)
+              .setSharingAllowDeviceBrowse(allow);
+        },
+        onSetSharingPassword: (password) {
+          ref.read(appSettingsProvider.notifier).setSharingPassword(password);
+        },
       ),
       DisplayServerSection(
         getDisplay: () => ref.read(displayProvider),
@@ -172,6 +194,31 @@ final webServerProvider = Provider<ShelfWebServer>((ref) {
         onSnoozeAlarm: (duration) {
           return ref.read(activeAlarmProvider.notifier).snoozeActive(duration);
         },
+        onRequestNotificationsPermission: () => ref
+            .read(remindersProvider.notifier)
+            .requestNotificationsPermission(),
+        onRequestExactAlarmsPermission: () =>
+            ref.read(remindersProvider.notifier).requestExactAlarmsPermission(),
+        onOpenNotificationSettings: () => ref
+            .read(remindersProvider.notifier)
+            .openSystemNotificationSettings(),
+        onPreviewAlarm: () {
+          final now = ref.read(clockProvider).now();
+          ref
+              .read(activeAlarmProvider.notifier)
+              .triggerAlarm(
+                ReminderItem(
+                  id: 'preview_alarm',
+                  title: 'Preview Alarm',
+                  scheduledAt: now,
+                  recurrence: ReminderRecurrence.once,
+                  isEnabled: true,
+                  createdAt: now,
+                ),
+                now,
+                isPreview: true,
+              );
+        },
       ),
       SharingServerSection(
         auth: ref.read(sharingAuthServiceProvider),
@@ -188,6 +235,13 @@ final webServerProvider = Provider<ShelfWebServer>((ref) {
       return await ref
           .read(databaseServiceProvider)
           .importAndReloadJson(jsonString);
+    },
+    authorizeBackup: (request) {
+      final auth = ref.read(sharingAuthServiceProvider);
+      final token =
+          request.headers['x-sharing-token'] ??
+          request.url.queryParameters['token'];
+      return auth.isValidToken(token);
     },
   );
 

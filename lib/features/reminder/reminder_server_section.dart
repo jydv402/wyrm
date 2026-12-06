@@ -54,6 +54,18 @@ class ReminderServerSection implements ServerSection {
   /// Snoozes the currently ringing alarm for the given duration.
   final FutureOr<void> Function(Duration duration) onSnoozeAlarm;
 
+  /// Prompts the desk for notification display permission.
+  final FutureOr<bool> Function()? onRequestNotificationsPermission;
+
+  /// Prompts the desk for exact-alarm scheduling permission.
+  final FutureOr<bool> Function()? onRequestExactAlarmsPermission;
+
+  /// Opens the desk's OS notification settings.
+  final FutureOr<bool> Function()? onOpenNotificationSettings;
+
+  /// Raises the desk's full-screen preview alarm overlay.
+  final void Function()? onPreviewAlarm;
+
   /// Creates a [ReminderServerSection].
   ReminderServerSection({
     this.clock = const Clock(),
@@ -66,6 +78,10 @@ class ReminderServerSection implements ServerSection {
     this.onSnoozeReminder,
     required this.onDismissAlarm,
     required this.onSnoozeAlarm,
+    this.onRequestNotificationsPermission,
+    this.onRequestExactAlarmsPermission,
+    this.onOpenNotificationSettings,
+    this.onPreviewAlarm,
   });
 
   @override
@@ -144,6 +160,26 @@ class ReminderServerSection implements ServerSection {
         _fireAndForget(() => onSnoozeAlarm(Duration(minutes: minutes)));
         return true;
 
+      case 'reminder_request_notifications':
+        if (onRequestNotificationsPermission == null) return false;
+        _fireAndForget(() => onRequestNotificationsPermission!());
+        return true;
+
+      case 'reminder_request_exact_alarms':
+        if (onRequestExactAlarmsPermission == null) return false;
+        _fireAndForget(() => onRequestExactAlarmsPermission!());
+        return true;
+
+      case 'reminder_open_settings':
+        if (onOpenNotificationSettings == null) return false;
+        _fireAndForget(() => onOpenNotificationSettings!());
+        return true;
+
+      case 'preview_alarm':
+        if (onPreviewAlarm == null) return false;
+        onPreviewAlarm!();
+        return true;
+
       default:
         return false;
     }
@@ -151,8 +187,13 @@ class ReminderServerSection implements ServerSection {
 
   @override
   Map<String, dynamic>? snapshot() {
+    final reminders = getReminders();
     return <String, dynamic>{
-      'reminders': getReminders().items.map((item) => item.toJson()).toList(),
+      'reminders': reminders.items.map((item) => item.toJson()).toList(),
+      'reminderPermissions': <String, dynamic>{
+        'notificationsEnabled': reminders.permissions.notificationsEnabled,
+        'exactAlarmsAllowed': reminders.permissions.exactAlarmsAllowed,
+      },
       'active_alarm': getActiveAlarm()?.toJson(),
     };
   }

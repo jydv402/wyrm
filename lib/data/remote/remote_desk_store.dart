@@ -6,6 +6,7 @@ import 'package:wyrm/features/calendar/calendar_model.dart';
 import 'package:wyrm/features/habits/habit_model.dart';
 import 'package:wyrm/features/reminder/active_alarm_state.dart';
 import 'package:wyrm/features/tasks/task_model.dart';
+import 'package:wyrm/services/notifications/notification_gateway.dart';
 
 /// Mutable client-side mirror of the desk state, shared by every remote
 /// repository and by the WebSocket connection that keeps it fresh.
@@ -50,6 +51,10 @@ class RemoteDeskStore {
 
   /// File-sharing metadata.
   RemoteSharingSnapshot sharing = RemoteSharingSnapshot.empty;
+
+  /// OS notification and exact-alarm permissions reported by the desk.
+  NotificationPermissionStatus reminderPermissions =
+      const NotificationPermissionStatus();
 
   /// `http://ip:port` of the desk, when reported.
   String? serverUrl;
@@ -112,6 +117,9 @@ class RemoteDeskStore {
     }
 
     if (snapshot.hasActiveAlarm) activeAlarm = snapshot.activeAlarm;
+
+    final permissionsSlice = snapshot.reminderPermissions;
+    if (permissionsSlice != null) reminderPermissions = permissionsSlice;
 
     final calendarSlice = snapshot.calendar;
     if (calendarSlice != null) {

@@ -15,9 +15,10 @@ import 'package:wyrm/data/repositories/reminder_repository.dart';
 import 'package:wyrm/data/repositories/settings_repository.dart';
 import 'package:wyrm/data/repositories/task_repository.dart';
 import 'package:wyrm/remote/remote_connection.dart';
-import 'package:wyrm/services/notifications/noop_notification_gateway.dart';
 import 'package:wyrm/services/notifications/notification_gateway.dart';
 import 'package:wyrm/services/ports/alarm_audio_gateway.dart';
+import 'package:wyrm/services/remote/remote_alarm_audio_gateway.dart';
+import 'package:wyrm/services/remote/remote_notification_gateway.dart';
 
 /// Provider overrides the remote app installs so every shared notifier talks to
 /// the desk instead of local storage or desk-only platform plugins.
@@ -40,8 +41,8 @@ List<Override> remoteOverrides(RemoteDeskStore store) {
     ),
     taskRepositoryProvider.overrideWithValue(RemoteTaskRepository(store)),
     notificationGatewayProvider.overrideWithValue(
-      const NoopNotificationGateway(),
+      RemoteNotificationGateway(store),
     ),
-    alarmAudioGatewayProvider.overrideWithValue(const NoopAlarmAudioGateway()),
+    alarmAudioGatewayProvider.overrideWithValue(RemoteAlarmAudioGateway(store)),
   ];
 }

@@ -39,6 +39,19 @@ class RemoteReminderRepository implements ReminderRepository {
             'id': item.id,
             'is_enabled': item.isEnabled,
           });
+        } else if (old.snoozedUntil != item.snoozedUntil &&
+            item.snoozedUntil != null) {
+          // Snooze is a desk-side alarm action; the diff carries the remaining
+          // minutes because the desk clamps and re-anchors its own clock.
+          final minutes = item.snoozedUntil!
+              .difference(DateTime.now())
+              .inMinutes
+              .clamp(1, 120);
+          store.send({
+            'type': 'reminder_edit',
+            'id': item.id,
+            'snooze_minutes': minutes,
+          });
         }
       } else {
         store.send({'type': 'reminder_edit', 'id': item.id, ..._payload(item)});

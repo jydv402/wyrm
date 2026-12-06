@@ -77,6 +77,11 @@ void main() {
     late bool activeNetworkModal;
     DashboardCardType? lastScrolledCard;
     DateTime? activeTravelDate;
+    late int previewAlarmCount;
+    late int notificationsRequestCount;
+    late int exactAlarmsRequestCount;
+    late int openSettingsCount;
+    late NotificationPermissionStatus activePermissions;
 
     setUp(() async {
       activeTravelDate = null;
@@ -85,6 +90,11 @@ void main() {
       activeDisplay = const DisplayState();
       activeNetworkModal = false;
       lastScrolledCard = null;
+      previewAlarmCount = 0;
+      notificationsRequestCount = 0;
+      exactAlarmsRequestCount = 0;
+      openSettingsCount = 0;
+      activePermissions = const NotificationPermissionStatus();
       reminderClock = _TestClock(DateTime(2026, 9, 20, 8, 0));
       reminderSeq = 1;
       activeAlarm = null;
@@ -258,6 +268,33 @@ void main() {
                 startWeekOnMonday: startMon,
               );
             },
+            onSetTextScaleRange: ({min, max}) {
+              activeSettings = activeSettings.copyWith(
+                minTextScaleFactor: min,
+                maxTextScaleFactor: max,
+              );
+            },
+            onSetAutoUpdateChecks: (enabled) {
+              activeSettings = activeSettings.copyWith(
+                enableAutoUpdateChecks: enabled,
+              );
+            },
+            onSetGithubRepo: (repo) {
+              activeSettings = activeSettings.copyWith(githubRepo: repo);
+            },
+            onSetSharingRootPath: (path) {
+              activeSettings = activeSettings.copyWith(sharingRootPath: path);
+            },
+            onSetSharingAllowDeviceBrowse: (allow) {
+              activeSettings = activeSettings.copyWith(
+                sharingAllowDeviceBrowse: allow,
+              );
+            },
+            onSetSharingPassword: (password) {
+              activeSettings = password == null
+                  ? activeSettings.copyWith(clearSharingPassword: true)
+                  : activeSettings.copyWith(sharingPassword: password);
+            },
           ),
           DisplayServerSection(
             getDisplay: () => activeDisplay,
@@ -273,8 +310,11 @@ void main() {
           ),
           ReminderServerSection(
             clock: reminderClock,
-            getReminders: () =>
-                RemindersState(items: activeReminders, isLoaded: true),
+            getReminders: () => RemindersState(
+              items: activeReminders,
+              isLoaded: true,
+              permissions: activePermissions,
+            ),
             getActiveAlarm: () => activeAlarm,
             onAddReminder:
                 ({
@@ -366,6 +406,41 @@ void main() {
                   );
                 }).toList();
               }
+              server.broadcastState();
+            },
+            onRequestNotificationsPermission: () {
+              notificationsRequestCount += 1;
+              activePermissions = activePermissions.copyWith(
+                notificationsEnabled: true,
+              );
+              server.broadcastState();
+              return true;
+            },
+            onRequestExactAlarmsPermission: () {
+              exactAlarmsRequestCount += 1;
+              activePermissions = activePermissions.copyWith(
+                exactAlarmsAllowed: true,
+              );
+              server.broadcastState();
+              return true;
+            },
+            onOpenNotificationSettings: () {
+              openSettingsCount += 1;
+              return true;
+            },
+            onPreviewAlarm: () {
+              previewAlarmCount += 1;
+              final now = reminderClock.now();
+              activeAlarm = ActiveAlarmState(
+                reminder: ReminderItem(
+                  id: 'preview_alarm',
+                  title: 'Preview Alarm',
+                  scheduledAt: now,
+                  createdAt: now,
+                ),
+                firedAt: now,
+                isPreview: true,
+              );
               server.broadcastState();
             },
           ),
@@ -646,6 +721,106 @@ void main() {
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       expect(data['success'], true);
       expect(activeSettings.startWeekOnMonday, true);
+    });
+
+    test(
+      'settings snapshot exposes every field but never the password',
+      () async {
+        final response = await http.post(
+          Uri.parse('http://127.0.0.1:${server.port}/api/settings'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'minTextScaleFactor': 0.9,
+            'maxTextScaleFactor': 1.4,
+            'enableAutoUpdateChecks': false,
+            'githubRepo': 'owner/repo',
+            'sharingRootPath': '/storage/shared',
+            'sharingAllowDeviceBrowse': true,
+            'sharingPassword': 'secret1',
+          }),
+        );
+        expect(response.statusCode, 200);
+
+        expect(activeSettings.minTextScaleFactor, 0.9);
+        expect(activeSettings.maxTextScaleFactor, 1.4);
+        expect(activeSettings.enableAutoUpdateChecks, false);
+        expect(activeSettings.githubRepo, 'owner/repo');
+        expect(activeSettings.sharingRootPath, '/storage/shared');
+        expect(activeSettings.sharingAllowDeviceBrowse, true);
+        expect(activeSettings.sharingPassword, 'secret1');
+
+        final status = await http.get(
+          Uri.parse('http://127.0.0.1:${server.port}/api/status'),
+        );
+        final settings =
+            (jsonDecode(status.body) as Map<String, dynamic>)['settings']
+                as Map<String, dynamic>;
+        expect(settings['hasSharingPassword'], true);
+        expect(settings.containsKey('sharingPassword'), isFalse);
+        expect(status.body.contains('secret1'), isFalse);
+
+        final clear = await http.post(
+          Uri.parse('http://127.0.0.1:${server.port}/api/settings'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'clearSharingPassword': true}),
+        );
+        expect(clear.statusCode, 200);
+        expect(activeSettings.sharingPassword, isNull);
+      },
+    );
+
+    test('reminder permission and preview commands reach the desk', () async {
+      final channel = IOWebSocketChannel.connect(
+        Uri.parse('ws://127.0.0.1:${server.port}/ws'),
+      );
+      final incoming = StreamController<Map<String, dynamic>>.broadcast();
+      final sub = channel.stream.listen((raw) {
+        incoming.add(jsonDecode(raw.toString()) as Map<String, dynamic>);
+      });
+      addTearDown(() async {
+        await sub.cancel();
+        await channel.sink.close();
+        await incoming.close();
+      });
+
+      final snapshot = await incoming.stream.first.timeout(
+        const Duration(seconds: 2),
+      );
+      expect(snapshot['type'], equals('snapshot'));
+      expect(snapshot['reminderPermissions'], isA<Map>());
+
+      channel.sink.add(jsonEncode({'type': 'reminder_request_notifications'}));
+      channel.sink.add(jsonEncode({'type': 'reminder_request_exact_alarms'}));
+      channel.sink.add(jsonEncode({'type': 'reminder_open_settings'}));
+      channel.sink.add(jsonEncode({'type': 'preview_alarm'}));
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+
+      expect(notificationsRequestCount, 1);
+      expect(exactAlarmsRequestCount, 1);
+      expect(openSettingsCount, 1);
+      expect(previewAlarmCount, 1);
+      expect(activeAlarm?.isPreview, isTrue);
+    });
+
+    test('backup endpoints reject requests without a session token', () async {
+      final guarded = ShelfWebServer(
+        sections: const [],
+        authorizeBackup: (request) => false,
+      );
+      await guarded.start(port: 0);
+      addTearDown(guarded.stop);
+
+      final export = await http.get(
+        Uri.parse('http://127.0.0.1:${guarded.port}/api/backup/export'),
+      );
+      expect(export.statusCode, 401);
+
+      final import = await http.post(
+        Uri.parse('http://127.0.0.1:${guarded.port}/api/backup/import'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'version': 1}),
+      );
+      expect(import.statusCode, 401);
     });
 
     test('GET /api/status includes display state and habits', () async {

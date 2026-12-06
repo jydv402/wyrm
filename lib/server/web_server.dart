@@ -40,6 +40,13 @@ class ShelfWebServer implements ServerRuntime {
   /// AppDatabase importer when not overridden.
   final Future<bool> Function(String jsonString)? onImportDatabase;
 
+  /// Authorizes a backup export/import request, returning `false` to reject it.
+  ///
+  /// The composition root wires this to the sharing session token so a LAN
+  /// client cannot download or replace the whole database without unlocking
+  /// sharing first. `null` leaves the endpoints open (tests, embedded use).
+  final bool Function(Request request)? authorizeBackup;
+
   // ---------------------------------------------------------------------------
   // Testing overrides: In-memory string/byte mocks used by headless unit tests.
   // ---------------------------------------------------------------------------
@@ -55,6 +62,7 @@ class ShelfWebServer implements ServerRuntime {
   ShelfWebServer({
     required this.sections,
     this.onImportDatabase,
+    this.authorizeBackup,
     this.htmlOverride,
     this.cssOverride,
     this.jsOverride,
@@ -225,8 +233,20 @@ class ShelfWebServer implements ServerRuntime {
   // BACKUP ENDPOINTS
   // ===========================================================================
 
+  /// Returns a 401 response when [authorizeBackup] rejects [request], else null.
+  Response? _guardBackup(Request request) {
+    final authorize = authorizeBackup;
+    if (authorize == null || authorize(request)) return null;
+    return jsonError(
+      'Sharing authentication required for backups.',
+      statusCode: 401,
+    );
+  }
+
   /// Exports the entire database document as a downloadable JSON file attachment.
   Future<Response> _handleGetBackupExport(Request request) async {
+    final denied = _guardBackup(request);
+    if (denied != null) return denied;
     try {
       final jsonString = await AppDatabase.exportDatabaseJson();
       return Response.ok(
@@ -248,6 +268,8 @@ class ShelfWebServer implements ServerRuntime {
 
   /// Imports and validates a full database JSON backup payload.
   Future<Response> _handlePostBackupImport(Request request) async {
+    final denied = _guardBackup(request);
+    if (denied != null) return denied;
     try {
       final body = await request.readAsString();
       if (body.trim().isEmpty) {

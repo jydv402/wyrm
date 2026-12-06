@@ -5,6 +5,7 @@ import 'package:wyrm/features/calendar/calendar_model.dart';
 import 'package:wyrm/features/habits/habit_model.dart';
 import 'package:wyrm/features/reminder/active_alarm_state.dart';
 import 'package:wyrm/features/tasks/task_model.dart';
+import 'package:wyrm/services/notifications/notification_gateway.dart';
 
 /// Metadata the desk publishes about its LAN file-sharing surface.
 class RemoteSharingSnapshot {
@@ -152,6 +153,9 @@ class RemoteSnapshot {
   /// Reminder list.
   final List<ReminderItem>? reminders;
 
+  /// OS notification and exact-alarm permission flags reported by the desk.
+  final NotificationPermissionStatus? reminderPermissions;
+
   /// Whether the envelope carried an `active_alarm` key (even if null).
   final bool hasActiveAlarm;
 
@@ -175,6 +179,7 @@ class RemoteSnapshot {
     this.tasks,
     this.habits,
     this.reminders,
+    this.reminderPermissions,
     this.hasActiveAlarm = false,
     this.activeAlarm,
     this.calendar,
@@ -206,6 +211,9 @@ class RemoteSnapshot {
       tasks: _asTaskList(json['tasks']),
       habits: _asHabitList(json['habits']),
       reminders: _asReminderList(json['reminders']),
+      reminderPermissions: _parseReminderPermissions(
+        json['reminderPermissions'],
+      ),
       hasActiveAlarm: hasActiveAlarm,
       activeAlarm: _parseActiveAlarm(
         json['active_alarm'] ?? json['activeAlarm'],
@@ -276,6 +284,21 @@ class RemoteSnapshot {
       revision: _asInt(json['revision']) ?? 0,
       hasPassword:
           _asBool(json['has_password'] ?? json['hasPassword']) ?? false,
+    );
+  }
+
+  static NotificationPermissionStatus? _parseReminderPermissions(dynamic raw) {
+    if (raw is! Map) return null;
+    final json = Map<String, dynamic>.from(raw);
+    return NotificationPermissionStatus(
+      notificationsEnabled:
+          _asBool(
+            json['notificationsEnabled'] ?? json['notifications_enabled'],
+          ) ??
+          false,
+      exactAlarmsAllowed:
+          _asBool(json['exactAlarmsAllowed'] ?? json['exact_alarms_allowed']) ??
+          false,
     );
   }
 
