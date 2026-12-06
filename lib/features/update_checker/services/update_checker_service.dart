@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
@@ -8,11 +7,14 @@ import 'package:wyrm/features/update_checker/models/update_info.dart';
 /// Orchestrates release discovery from GitHub and resolves download links.
 class UpdateCheckerService {
   final http.Client _client;
-  final String Function()? _archResolver;
+
+  /// Resolves the device ABI; injected by the desk's IO factory because the
+  /// probe needs `dart:io` and this service must stay web-compilable.
+  final String Function()? archResolver;
 
   static const String _githubApiBase = 'https://api.github.com/repos';
 
-  UpdateCheckerService({http.Client? client, this._archResolver})
+  UpdateCheckerService({http.Client? client, this.archResolver})
     : _client = client ?? http.Client();
 
   /// Fetches the latest published release for [githubRepo] from GitHub Releases API.
@@ -96,23 +98,10 @@ class UpdateCheckerService {
   }
 
   /// Detects target device CPU architecture ABI (e.g. 'arm64-v8a', 'armeabi-v7a', 'x86_64').
-  String getDeviceArchitecture() {
-    if (_archResolver != null) return _archResolver();
-
-    try {
-      if (Platform.isAndroid) {
-        final result = Process.runSync('uname', ['-m']);
-        final raw = (result.stdout as String).trim().toLowerCase();
-        if (raw.contains('aarch64') || raw.contains('arm64')) {
-          return 'arm64-v8a';
-        }
-        if (raw.contains('arm')) return 'armeabi-v7a';
-        if (raw.contains('x86_64') || raw.contains('amd64')) return 'x86_64';
-      }
-    } catch (_) {}
-
-    return 'arm64-v8a';
-  }
+  ///
+  /// When no resolver is injected (the web remote), this assumes `arm64-v8a`;
+  /// the remote never installs an APK, so the guess only fills a display field.
+  String getDeviceArchitecture() => archResolver?.call() ?? 'arm64-v8a';
 
   /// Resolves the optimal download APK asset URL from the release metadata.
   ///

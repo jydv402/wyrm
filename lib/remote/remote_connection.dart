@@ -13,6 +13,7 @@ import 'package:wyrm/features/habits/habits_state.dart';
 import 'package:wyrm/features/reminder/active_alarm_provider.dart';
 import 'package:wyrm/features/reminder/reminders_notifier.dart';
 import 'package:wyrm/features/tasks/tasks_state.dart';
+import 'package:wyrm/services/ports/network_status_repository.dart';
 
 /// Shared desk mirror for the running remote app. The composition root
 /// overrides this with one instance so every repository and the socket agree.
@@ -181,6 +182,7 @@ class RemoteConnectionNotifier extends Notifier<RemoteConnectionState> {
   void _handleSnapshot(RemoteSnapshot snapshot) {
     if (!ref.mounted) return;
     final store = _store;
+    final previousUrl = state.serverUrl;
     store.apply(snapshot);
     _applyToProviders(snapshot, store);
     state = state.copyWith(
@@ -190,6 +192,11 @@ class RemoteConnectionNotifier extends Notifier<RemoteConnectionState> {
       snapshotsReceived: state.snapshotsReceived + 1,
       clearError: true,
     );
+    if (store.serverUrl != null && store.serverUrl != previousUrl) {
+      // The settings page reads this one-shot provider; refresh it now that the
+      // desk has told us its address.
+      ref.invalidate(networkStatusProvider);
+    }
   }
 
   void _applyToProviders(RemoteSnapshot snapshot, RemoteDeskStore store) {

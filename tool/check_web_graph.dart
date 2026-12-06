@@ -41,7 +41,6 @@ const _bannedWyrmPaths = <String>{
   'package:wyrm/features/sharing/sharing_service.dart',
   'package:wyrm/features/sharing/sharing_path.dart',
   'package:wyrm/features/sharing/sharing_server_section.dart',
-  'package:wyrm/features/update_checker/services/update_checker_service.dart',
 };
 
 void main(List<String> args) {
@@ -67,7 +66,9 @@ void main(List<String> args) {
       for (final uri in _selectedUris(directive)) {
         final violation = _violationFor(uri);
         if (violation != null) {
-          violations.add('$violation\n    ${pending.file.path}: ${directive.text}');
+          violations.add(
+            '$violation\n    ${pending.file.path}: ${directive.text}',
+          );
           continue;
         }
         final resolved = _resolve(uri, pending.file);

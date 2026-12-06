@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/misc.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart'
+    show ProviderListenableSelect;
 import 'package:wyrm/data/remote/remote_calendar_repository.dart';
 import 'package:wyrm/data/remote/remote_card_layout_repository.dart';
 import 'package:wyrm/data/remote/remote_desk_store.dart';
@@ -17,8 +19,16 @@ import 'package:wyrm/data/repositories/task_repository.dart';
 import 'package:wyrm/remote/remote_connection.dart';
 import 'package:wyrm/services/notifications/notification_gateway.dart';
 import 'package:wyrm/services/ports/alarm_audio_gateway.dart';
+import 'package:wyrm/services/ports/connection_modal_presenter.dart';
+import 'package:wyrm/services/ports/network_status_repository.dart';
+import 'package:wyrm/services/ports/sharing_access.dart';
+import 'package:wyrm/services/ports/update_checker.dart';
 import 'package:wyrm/services/remote/remote_alarm_audio_gateway.dart';
+import 'package:wyrm/services/remote/remote_connection_modal_presenter.dart';
+import 'package:wyrm/services/remote/remote_network_status_repository.dart';
 import 'package:wyrm/services/remote/remote_notification_gateway.dart';
+import 'package:wyrm/services/remote/remote_sharing_access.dart';
+import 'package:wyrm/services/remote/remote_update_checker.dart';
 
 /// Provider overrides the remote app installs so every shared notifier talks to
 /// the desk instead of local storage or desk-only platform plugins.
@@ -44,5 +54,18 @@ List<Override> remoteOverrides(RemoteDeskStore store) {
       RemoteNotificationGateway(store),
     ),
     alarmAudioGatewayProvider.overrideWithValue(RemoteAlarmAudioGateway(store)),
+    networkStatusRepositoryProvider.overrideWith(
+      createRemoteNetworkStatusRepository,
+    ),
+    connectionModalPresenterProvider.overrideWithValue(
+      remoteConnectionModalPresenter,
+    ),
+    sharingAccessProvider.overrideWith((ref) {
+      // Rebuild whenever the desk pushes another snapshot.
+      ref.watch(remoteConnectionProvider.select((s) => s.snapshotsReceived));
+      return createRemoteSharingAccess(ref.read(remoteDeskStoreProvider));
+    }),
+    sharingAccessActionsProvider.overrideWith(RemoteSharingAccessActions.new),
+    updateCheckerEngineProvider.overrideWithValue(RemoteUpdateChecker()),
   ];
 }
