@@ -190,6 +190,19 @@ class RemindersNotifier extends Notifier<RemindersState> {
     state = state.copyWith(filter: filter);
   }
 
+  /// Applies the desk's reminder list and permission flags without persisting
+  /// or scheduling local OS notifications.
+  void applyRemote(
+    List<ReminderItem> items, {
+    NotificationPermissionStatus? permissions,
+  }) {
+    state = state.copyWith(
+      items: List<ReminderItem>.unmodifiable(items),
+      isLoaded: true,
+      permissions: permissions,
+    );
+  }
+
   /// Reloads reminders from disk and reconciles OS schedules (wiping all prior
   /// OS schedules first when [fromBackupRestore] is `true`).
   Future<void> reloadFromDisk({bool fromBackupRestore = false}) async {

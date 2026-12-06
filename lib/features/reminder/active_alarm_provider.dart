@@ -13,6 +13,12 @@ class ActiveAlarmNotifier extends Notifier<ActiveAlarmState?> {
   @override
   ActiveAlarmState? build() => null;
 
+  /// Applies the desk's ringing alarm without starting local audio or wake.
+  void applyRemote(ActiveAlarmState? alarm) {
+    if (state == alarm) return;
+    state = alarm;
+  }
+
   /// Raises [reminder] at [firedAt], waking the screen and starting the alarm
   /// chime via [AlarmAudioGateway].
   Future<void> triggerAlarm(

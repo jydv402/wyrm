@@ -56,6 +56,17 @@ class HabitsNotifier extends Notifier<HabitsState> {
     state = state.copyWith(habits: loaded, selectedCarouselIndex: 0);
   }
 
+  /// Applies the desk's habit list, keeping a valid carousel selection.
+  void applyRemote(List<HabitItem> habits) {
+    final index = habits.isEmpty
+        ? 0
+        : state.selectedCarouselIndex.clamp(0, habits.length - 1).toInt();
+    state = state.copyWith(
+      habits: List<HabitItem>.unmodifiable(habits),
+      selectedCarouselIndex: index,
+    );
+  }
+
   /// Adds a new habit and persists to the database.
   Future<void> addHabit(HabitItem habit) async {
     final updated = [...state.habits, habit];

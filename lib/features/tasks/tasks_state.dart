@@ -18,6 +18,11 @@ class TasksNotifier extends Notifier<List<TaskItem>> {
     state = await _repository.loadTasks();
   }
 
+  /// Applies the desk's task list without writing back to the repository.
+  void applyRemote(List<TaskItem> tasks) {
+    state = List<TaskItem>.unmodifiable(tasks);
+  }
+
   /// Appends a new task item to the checklist.
   void addTask(String title, {String priority = 'normal'}) {
     final trimmed = title.trim();

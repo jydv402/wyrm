@@ -66,6 +66,13 @@ class DisplayNotifier extends Notifier<DisplayState> {
     _applyToDevice();
   }
 
+  /// Applies the desk's brightness without saving or driving this device.
+  void applyRemote(double brightness) {
+    final clamped = brightness.clamp(DisplayState.minBrightness, 1.0);
+    if (state.brightness == clamped) return;
+    state = state.copyWith(brightness: clamped);
+  }
+
   /// Pushes the current state to the native host window.
   void _applyToDevice() {
     DisplayService.apply(brightness: state.brightness);

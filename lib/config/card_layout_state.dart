@@ -243,6 +243,11 @@ class CardLayoutNotifier extends Notifier<CardLayoutConfig> {
   Future<void> reloadFromDisk() async {
     await _initializeFromDisk();
   }
+
+  /// Applies desk-reported card sizes without persisting them locally.
+  void applyRemote(CardLayoutConfig config) {
+    state = config;
+  }
 }
 
 /// Riverpod provider exposing layout state and configuration methods.

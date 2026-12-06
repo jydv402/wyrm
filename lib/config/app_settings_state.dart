@@ -243,6 +243,11 @@ class AppSettingsNotifier extends Notifier<AppSettingsConfig> {
   Future<void> reloadFromDisk() async {
     await _initializeFromDisk();
   }
+
+  /// Applies desk-reported settings without persisting them locally.
+  void applyRemote(AppSettingsConfig config) {
+    state = config;
+  }
 }
 
 /// Riverpod provider exposing application settings.

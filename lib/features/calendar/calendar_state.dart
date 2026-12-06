@@ -172,6 +172,24 @@ class CalendarNotifier extends Notifier<CalendarState> {
     state = state.copyWith(selectedDate: normalized, viewMonth: monthStart);
   }
 
+  /// Applies desk-reported calendar slices without persisting them locally.
+  void applyRemote({
+    List<CalendarMilestone>? milestones,
+    DateTime? selectedDate,
+    DateTime? viewMonth,
+  }) {
+    if (milestones == null && selectedDate == null && viewMonth == null) {
+      return;
+    }
+    state = state.copyWith(
+      milestones: milestones == null
+          ? null
+          : List<CalendarMilestone>.unmodifiable(milestones),
+      selectedDate: selectedDate,
+      viewMonth: viewMonth,
+    );
+  }
+
   /// Jumps back to current day.
   void resetToToday() {
     selectDate(CalendarState.todayMidnight);
