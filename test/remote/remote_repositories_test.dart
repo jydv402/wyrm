@@ -118,6 +118,44 @@ void main() {
       await repository.saveHabits([habit]);
       expect(sent, isEmpty);
     });
+
+    test('publishes an update_habit diff when fields change', () async {
+      final habit = HabitItem(
+        id: 'h3',
+        title: 'Water',
+        type: HabitType.numeric,
+        targetValue: 5,
+        unit: 'cups',
+        iconName: 'water_drop',
+        completions: const {'2026-01-01': 2},
+        createdAt: DateTime(2026, 1, 1),
+      );
+      store.habits = [habit];
+      final repository = RemoteHabitRepository(store);
+
+      await repository.saveHabits([
+        HabitItem(
+          id: 'h3',
+          title: 'Evening Water',
+          type: HabitType.numeric,
+          targetValue: 2,
+          completions: const {'2026-01-01': 2},
+          createdAt: DateTime(2026, 1, 1),
+        ),
+      ]);
+
+      expect(commandsOf('update_habit').single, {
+        'type': 'update_habit',
+        'id': 'h3',
+        'title': 'Evening Water',
+        'habit_type': 'numeric',
+        'target_value': 2,
+        'unit': null,
+        'icon_name': 'bolt',
+      });
+      expect(commandsOf('step_habit'), isEmpty);
+      expect(commandsOf('delete_habit'), isEmpty);
+    });
   });
 
   group('RemoteCalendarRepository', () {

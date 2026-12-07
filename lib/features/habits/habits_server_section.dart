@@ -21,6 +21,15 @@ class HabitsServerSection implements ServerSection {
   final void Function(String id, [DateTime? date]) onToggleHabit;
   final void Function(String id, int delta, [DateTime? date]) onStepHabit;
   final void Function(String id) onDeleteHabit;
+  final void Function(
+    String id,
+    String title,
+    HabitType type,
+    int targetValue, {
+    String? unit,
+    String? iconName,
+  })
+  onUpdateHabit;
 
   HabitsServerSection({
     required this.getHabits,
@@ -28,6 +37,7 @@ class HabitsServerSection implements ServerSection {
     required this.onToggleHabit,
     required this.onStepHabit,
     required this.onDeleteHabit,
+    required this.onUpdateHabit,
   });
 
   @override
@@ -79,6 +89,8 @@ class HabitsServerSection implements ServerSection {
     switch (data['type'] as String?) {
       case 'create_habit':
         return _executeCreateHabit(data);
+      case 'update_habit':
+        return _executeUpdateHabit(data);
       case 'toggle_habit':
         return _executeToggleHabit(data['id'], data['date'] as String?);
       case 'step_habit':
@@ -101,30 +113,57 @@ class HabitsServerSection implements ServerSection {
 
   /// Parses habit parameters (handling field aliases) and triggers creation.
   bool _executeCreateHabit(Map<String, dynamic> data) {
+    final draft = _parseHabit(data);
+    if (draft == null) return false;
+    onAddHabit(
+      draft.title,
+      draft.type,
+      draft.targetValue,
+      unit: draft.unit,
+      iconName: draft.iconName,
+    );
+    return true;
+  }
+
+  /// Parses habit parameters and replaces the fields of habit [data]`['id']`.
+  bool _executeUpdateHabit(Map<String, dynamic> data) {
+    final id = data['id']?.toString();
+    final draft = _parseHabit(data);
+    if (id == null || id.isEmpty || draft == null) return false;
+    onUpdateHabit(
+      id,
+      draft.title,
+      draft.type,
+      draft.targetValue,
+      unit: draft.unit,
+      iconName: draft.iconName,
+    );
+    return true;
+  }
+
+  /// Reads the shared habit field aliases, or `null` when the title is blank.
+  _HabitDraft? _parseHabit(Map<String, dynamic> data) {
     final title = (data['title'] ?? data['name']) as String?;
+    if (title == null || title.trim().isEmpty) return null;
     final typeStr = (data['habit_type'] ?? data['type'] ?? 'binary') as String;
     final rawTarget =
         data['target_value'] ?? data['targetValue'] ?? data['target'];
     final targetValue = rawTarget is num
         ? rawTarget.toInt()
         : (int.tryParse(rawTarget?.toString() ?? '1') ?? 1);
-    final unit = data['unit'] as String?;
+    final rawUnit = data['unit'] as String?;
+    final unit = rawUnit?.trim().isEmpty ?? true ? null : rawUnit?.trim();
     final rawIcon =
         (data['icon_name'] ?? data['iconName'] ?? data['glyph'] ?? 'bolt')
             .toString();
     final iconName = emojiToHabitIcon[rawIcon] ?? rawIcon;
-
-    if (title != null && title.trim().isNotEmpty) {
-      onAddHabit(
-        title.trim(),
-        HabitType.fromString(typeStr),
-        targetValue,
-        unit: unit?.trim().isEmpty == true ? null : unit?.trim(),
-        iconName: iconName,
-      );
-      return true;
-    }
-    return false;
+    return _HabitDraft(
+      title: title.trim(),
+      type: HabitType.fromString(typeStr),
+      targetValue: targetValue,
+      unit: unit,
+      iconName: iconName,
+    );
   }
 
   /// Toggles completion status for a habit on a specific date.
@@ -161,4 +200,20 @@ class HabitsServerSection implements ServerSection {
     }
     return false;
   }
+}
+
+class _HabitDraft {
+  const _HabitDraft({
+    required this.title,
+    required this.type,
+    required this.targetValue,
+    required this.unit,
+    required this.iconName,
+  });
+
+  final String title;
+  final HabitType type;
+  final int targetValue;
+  final String? unit;
+  final String iconName;
 }

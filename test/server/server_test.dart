@@ -211,6 +211,21 @@ void main() {
             onDeleteHabit: (id) {
               activeHabits = activeHabits.where((h) => h.id != id).toList();
             },
+            onUpdateHabit: (id, title, type, targetValue, {unit, iconName}) {
+              activeHabits = activeHabits.map((h) {
+                if (h.id != id) return h;
+                return HabitItem(
+                  id: h.id,
+                  title: title,
+                  type: type,
+                  targetValue: targetValue,
+                  unit: unit,
+                  iconName: iconName ?? h.iconName,
+                  completions: h.completions,
+                  createdAt: h.createdAt,
+                );
+              }).toList();
+            },
           ),
           CalendarServerSection(
             getCalendar: () => CalendarState(
@@ -1165,6 +1180,40 @@ void main() {
 
       await channel.sink.close();
     });
+
+    test(
+      'WebSocket update_habit replaces fields and keeps completions',
+      () async {
+        final channel = IOWebSocketChannel.connect(
+          Uri.parse('ws://127.0.0.1:${server.port}/ws'),
+        );
+
+        await channel.stream.first;
+
+        channel.sink.add(
+          jsonEncode({
+            'type': 'update_habit',
+            'id': 'h_1',
+            'title': 'Evening Water',
+            'habit_type': 'binary',
+            'target_value': 1,
+            'unit': null,
+            'icon_name': 'water_drop',
+          }),
+        );
+
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        final habit = activeHabits.firstWhere((h) => h.id == 'h_1');
+        expect(habit.title, 'Evening Water');
+        expect(habit.type, HabitType.binary);
+        expect(habit.targetValue, 1);
+        expect(habit.unit, isNull);
+        expect(habit.iconName, 'water_drop');
+        expect(habit.completions['2026-09-20'], 4);
+
+        await channel.sink.close();
+      },
+    );
 
     test('POST /api/habits/toggle toggles habit completion', () async {
       final response = await http.post(

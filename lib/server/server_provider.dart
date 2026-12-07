@@ -75,6 +75,26 @@ final webServerProvider = Provider<ShelfWebServer>((ref) {
         onDeleteHabit: (id) {
           ref.read(habitsProvider.notifier).deleteHabit(id);
         },
+        onUpdateHabit: (id, title, type, targetValue, {unit, iconName}) {
+          for (final habit in ref.read(habitsProvider).habits) {
+            if (habit.id != id) continue;
+            ref
+                .read(habitsProvider.notifier)
+                .editHabit(
+                  HabitItem(
+                    id: habit.id,
+                    title: title,
+                    type: type,
+                    targetValue: targetValue,
+                    unit: unit,
+                    iconName: iconName ?? habit.iconName,
+                    completions: habit.completions,
+                    createdAt: habit.createdAt,
+                  ),
+                );
+            break;
+          }
+        },
       ),
       CalendarServerSection(
         getCalendar: () => ref.read(calendarProvider),

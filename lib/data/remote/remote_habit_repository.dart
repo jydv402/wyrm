@@ -39,6 +39,22 @@ class RemoteHabitRepository implements HabitRepository {
         continue;
       }
 
+      if (old.title != habit.title ||
+          old.type != habit.type ||
+          old.targetValue != habit.targetValue ||
+          old.unit != habit.unit ||
+          old.iconName != habit.iconName) {
+        store.send({
+          'type': 'update_habit',
+          'id': habit.id,
+          'title': habit.title,
+          'habit_type': habit.type.name,
+          'target_value': habit.targetValue,
+          'unit': habit.unit,
+          'icon_name': habit.iconName,
+        });
+      }
+
       final dates = {...old.completions.keys, ...habit.completions.keys};
       for (final date in dates) {
         final delta =
