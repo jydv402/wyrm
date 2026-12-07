@@ -483,6 +483,38 @@ void main() {
       expect(response.body, contains('Wyrm Web Test'));
     });
 
+    test('GET /legacy/ serves the frozen Vue index client', () async {
+      final response = await http.get(
+        Uri.parse('http://127.0.0.1:${server.port}/legacy/'),
+      );
+      expect(response.statusCode, 200);
+      expect(response.headers['content-type'], contains('text/html'));
+      expect(response.body, contains('id="app"'));
+      expect(response.body, contains('components.js'));
+    });
+
+    test(
+      'GET /settings serves the app shell for client-side routing',
+      () async {
+        final response = await http.get(
+          Uri.parse('http://127.0.0.1:${server.port}/settings'),
+        );
+        expect(response.statusCode, 200);
+        expect(response.headers['content-type'], contains('text/html'));
+        expect(response.body, contains('Wyrm Web Test'));
+      },
+    );
+
+    test(
+      'GET /api/unknown.json stays a 404 instead of the app shell',
+      () async {
+        final response = await http.get(
+          Uri.parse('http://127.0.0.1:${server.port}/api/unknown.json'),
+        );
+        expect(response.statusCode, 404);
+      },
+    );
+
     test('GET /style.css serves CSS stylesheet with text/css MIME', () async {
       final response = await http.get(
         Uri.parse('http://127.0.0.1:${server.port}/style.css'),

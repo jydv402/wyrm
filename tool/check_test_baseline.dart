@@ -56,11 +56,11 @@ Set<String> _readKnown() {
 Future<Set<String>> _runTests() async {
   final Process process;
   try {
-    process = await Process.start(
-      'flutter',
-      ['test', '--reporter', 'json'],
-      runInShell: true,
-    );
+    process = await Process.start('flutter', [
+      'test',
+      '--reporter',
+      'json',
+    ], runInShell: true);
   } on ProcessException catch (error) {
     stderr.writeln('Could not run `flutter test`: $error');
     exit(2);

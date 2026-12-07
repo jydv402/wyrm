@@ -84,8 +84,12 @@ class RemoteTransport {
       );
       _startHeartbeat();
       onStatus(RemoteLinkStatus.connected);
-    } catch (error) {
-      _handleClosed(error: error.toString());
+    } catch (_) {
+      _handleClosed(
+        error:
+            'Could not reach the desk. Check the address and that both '
+            'devices are on the same Wi-Fi.',
+      );
     }
   }
 

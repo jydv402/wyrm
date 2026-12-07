@@ -180,9 +180,6 @@ void main() {
     );
 
     expect(uri.path, '/api/sharing/download');
-    expect(uri.queryParameters, {
-      'path': 'Photos/a b.png',
-      'token': 'abc123',
-    });
+    expect(uri.queryParameters, {'path': 'Photos/a b.png', 'token': 'abc123'});
   });
 }

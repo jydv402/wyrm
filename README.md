@@ -74,6 +74,7 @@ Best of all, **your tablet is also a local server**. Without installing any apps
 
 ### 📡 Zero-Install Web Remote Companion
 - **Control from Any Browser:** The tablet hosts an embedded HTTP + WebSocket server on your local Wi-Fi.
+- **Flutter Everywhere:** The browser remote is a Flutter WebAssembly build of the same app, bundled inside the tablet APK and served fully offline. The original Vue client remains available at `/legacy/`.
 - **Instant QR Pairing:** Tap the Wi-Fi pill on your tablet, scan the QR code with your phone or access the port address on desktop browser, and start adding tasks or marking habits instantly.
 - **Live Bidirectional Sync:** Mutations from the web remote reflect on the tablet in real time with sub-millisecond local latency.
 
@@ -110,7 +111,8 @@ Get your tablet running in two simple steps:
 | **Framework** | [Flutter](https://flutter.dev) (Dart 3.x, Material 3 Dark) |
 | **State Management** | [Flutter Riverpod](https://riverpod.dev) v3 (`Notifier`, `ProviderScope`) |
 | **Local Remote Server** | [Shelf](https://pub.dev/packages/shelf) HTTP + WebSockets on local port 8080 |
-| **Web Remote UI** | Vue 3 |
+| **Web Remote UI** | Flutter Web (WebAssembly) sharing the desk's widgets; the original Vue client is kept at `/legacy/` |
+| **Native Remote** | Android flavor, plus Windows, Linux and Web builds from `lib/main_remote.dart` |
 | **Persistence** | Atomic local JSON store (`lib/data/app_database.dart`) with Downloads backup engine |
 
 ---

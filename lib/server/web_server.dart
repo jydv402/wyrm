@@ -81,19 +81,20 @@ class ShelfWebServer implements ServerRuntime {
     _ipAddress = await NetworkInfo.getLocalIpAddress();
     final router = Router();
 
-    // --- Static Web Client Assets ---
-    router.get('/', _handleIndexHtml);
-    router.get('/index.html', _handleIndexHtml);
+    // --- Flutter web remote at `/`; the frozen Vue client at `/legacy/` ---
+    router.get('/', _handleRemoteIndex);
+    router.get('/index.html', _handleRemoteIndex);
+    router.get('/legacy', _handleLegacyIndex);
+    router.get('/legacy/', _handleLegacyIndex);
+    router.get('/legacy/index.html', _handleLegacyIndex);
+
+    // --- Frozen Vue assets kept at their original root URLs ---
     router.get('/style.css', _handleStyleCss);
     router.get('/app.js', _handleAppJs);
     router.get('/favicon.ico', _handleFavicon);
     router.get('/icon_flat.png', _handleFavicon);
     router.get('/assets/icons/icon_flat.png', _handleFavicon);
     router.get('/assets/web/<file|.*>', _handleStaticAsset);
-    router.get(
-      '/<file|.*\\.(?:js|css|png|svg|json|webmanifest|ico|woff2?)>',
-      _handleStaticAsset,
-    );
 
     // --- Feature-owned REST routes ---
     for (final section in sections) {
@@ -118,6 +119,15 @@ class ShelfWebServer implements ServerRuntime {
         _handleWebSocketConnection(webSocket);
       }),
     );
+
+    // --- Flutter web bundle assets (entrypoints, CanvasKit, fonts, shaders) ---
+    router.get(
+      '/<file|.*\\.(?:js|mjs|wasm|css|png|svg|json|webmanifest|ico|woff2?|ttf|otf|frag|bin|symbols|map)>',
+      _handleRemoteWebAsset,
+    );
+
+    // --- SPA fallback so deep links such as `/settings` load the Flutter app ---
+    router.get('/<path|.*>', _handleSpaFallback);
 
     // Wrap the router with Shelf middleware (request logging) and bind the socket.
     final handler = const Pipeline()
@@ -329,14 +339,35 @@ class ShelfWebServer implements ServerRuntime {
     }
   }
 
-  /// Serves the root HTML client document.
-  Future<Response> _handleIndexHtml(Request request) async {
+  /// Serves the compiled Flutter web remote at the app root.
+  ///
+  /// Falls back to the frozen Vue client when the bundle has not been built, so
+  /// a development checkout still has a working remote.
+  Future<Response> _handleRemoteIndex(Request request) async {
     if (htmlOverride != null) {
       return Response.ok(
         htmlOverride!,
-        headers: _assetHeaders('text/html; charset=utf-8', isDynamic: true),
+        headers: _remoteAssetHeaders(
+          'text/html; charset=utf-8',
+          immutable: false,
+        ),
       );
     }
+    final bytes = await _loadRemoteWebAsset('index.html');
+    if (bytes != null) {
+      return Response.ok(
+        bytes,
+        headers: _remoteAssetHeaders(
+          'text/html; charset=utf-8',
+          immutable: false,
+        ),
+      );
+    }
+    return _handleLegacyIndex(request);
+  }
+
+  /// Serves the frozen Vue remote entry document under `/legacy/`.
+  Future<Response> _handleLegacyIndex(Request request) async {
     final bytes = await _loadAssetBytes('assets/web/index.html');
     if (bytes != null) {
       return Response.ok(
@@ -348,6 +379,45 @@ class ShelfWebServer implements ServerRuntime {
       '<!DOCTYPE html><html><body><h1>WYRM Desk Server Running</h1></body></html>',
       headers: {'Content-Type': 'text/html; charset=utf-8'},
     );
+  }
+
+  /// Serves a file from the compiled Flutter web bundle in `assets/remote_web/`,
+  /// falling back to the frozen Vue assets for legacy root URLs.
+  Future<Response> _handleRemoteWebAsset(Request request) async {
+    final path = request.url.path;
+    final bytes =
+        await _loadRemoteWebAsset(path) ??
+        await _loadAssetBytes('assets/web/$path');
+    if (bytes == null) return Response.notFound('Asset not found: $path');
+    return Response.ok(
+      bytes,
+      headers: _remoteAssetHeaders(
+        _getMimeType(path),
+        immutable: _isContentHashed(path),
+      ),
+    );
+  }
+
+  /// Returns the Flutter app shell for client-side routes (deep links, refresh)
+  /// while leaving API and unknown asset namespaces as real 404s.
+  Future<Response> _handleSpaFallback(Request request) async {
+    final path = request.url.path;
+    if (path.startsWith('api/') ||
+        path == 'ws' ||
+        path.startsWith('ws/') ||
+        path.startsWith('assets/')) {
+      return Response.notFound('Not found: /$path');
+    }
+    return _handleRemoteIndex(request);
+  }
+
+  /// Loads a path inside the compiled Flutter web bundle.
+  Future<Uint8List?> _loadRemoteWebAsset(String path) {
+    final normalized = path.startsWith('/') ? path.substring(1) : path;
+    if (normalized.isEmpty || normalized.contains('..')) {
+      return Future.value(null);
+    }
+    return _loadAssetBytes('assets/remote_web/$normalized');
   }
 
   /// Serves the modular CSS stylesheet.
@@ -450,10 +520,36 @@ class ShelfWebServer implements ServerRuntime {
     };
   }
 
+  /// Headers for the compiled web bundle: content-hashed files are immutable,
+  /// entrypoints and unhashed engine files revalidate so a reboot picks up a
+  /// new build.
+  static Map<String, String> _remoteAssetHeaders(
+    String contentType, {
+    required bool immutable,
+  }) {
+    return {
+      'Content-Type': contentType,
+      'Cache-Control': immutable
+          ? 'public, max-age=31536000, immutable'
+          : 'no-cache, no-store, must-revalidate',
+      if (!immutable) 'Pragma': 'no-cache',
+      if (!immutable) 'Expires': '0',
+    };
+  }
+
+  /// Whether [filePath] carries a Flutter web content hash (`name.<hash>.ext`).
+  static bool _isContentHashed(String filePath) {
+    return RegExp(r'\.[0-9a-f]{8,}\.').hasMatch(filePath);
+  }
+
   /// Determines MIME type based on file path extension.
   static String _getMimeType(String filePath) {
     if (filePath.endsWith('.js')) {
       return 'application/javascript; charset=utf-8';
+    } else if (filePath.endsWith('.mjs')) {
+      return 'text/javascript; charset=utf-8';
+    } else if (filePath.endsWith('.wasm')) {
+      return 'application/wasm';
     } else if (filePath.endsWith('.css')) {
       return 'text/css; charset=utf-8';
     } else if (filePath.endsWith('.html')) {
@@ -464,7 +560,15 @@ class ShelfWebServer implements ServerRuntime {
       return 'image/png';
     } else if (filePath.endsWith('.svg')) {
       return 'image/svg+xml';
-    } else if (filePath.endsWith('.json')) {
+    } else if (filePath.endsWith('.ico')) {
+      return 'image/x-icon';
+    } else if (filePath.endsWith('.ttf')) {
+      return 'font/ttf';
+    } else if (filePath.endsWith('.otf')) {
+      return 'font/otf';
+    } else if (filePath.endsWith('.woff2')) {
+      return 'font/woff2';
+    } else if (filePath.endsWith('.json') || filePath.endsWith('.map')) {
       return 'application/json';
     }
     return 'application/octet-stream';

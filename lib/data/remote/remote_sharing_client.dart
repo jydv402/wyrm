@@ -120,11 +120,7 @@ class RemoteSharingClient {
     final response = await _http.get(
       _uri(
         '/api/sharing/files',
-        queryParameters: {
-          'path': path,
-          'sort': sort,
-          'asc': '$ascending',
-        },
+        queryParameters: {'path': path, 'sort': sort, 'asc': '$ascending'},
       ),
       headers: {'X-Sharing-Token': token},
     );
@@ -137,8 +133,9 @@ class RemoteSharingClient {
           ? rawEntries
                 .whereType<Map>()
                 .map(
-                  (entry) =>
-                      SharedFileEntry.fromJson(Map<String, dynamic>.from(entry)),
+                  (entry) => SharedFileEntry.fromJson(
+                    Map<String, dynamic>.from(entry),
+                  ),
                 )
                 .toList()
           : const <SharedFileEntry>[],
@@ -152,12 +149,10 @@ class RemoteSharingClient {
     required String path,
     required String name,
   }) {
-    return _postAction(
-      token,
-      '/api/sharing/mkdir',
-      {'path': path, 'name': name},
-      'Could not create that folder.',
-    );
+    return _postAction(token, '/api/sharing/mkdir', {
+      'path': path,
+      'name': name,
+    }, 'Could not create that folder.');
   }
 
   /// Renames [path] to [newName] in its current folder.
@@ -166,12 +161,10 @@ class RemoteSharingClient {
     required String path,
     required String newName,
   }) {
-    return _postAction(
-      token,
-      '/api/sharing/rename',
-      {'path': path, 'new_name': newName},
-      'Could not rename that entry.',
-    );
+    return _postAction(token, '/api/sharing/rename', {
+      'path': path,
+      'new_name': newName,
+    }, 'Could not rename that entry.');
   }
 
   /// Moves [path] into [targetDir].
@@ -180,22 +173,17 @@ class RemoteSharingClient {
     required String path,
     required String targetDir,
   }) {
-    return _postAction(
-      token,
-      '/api/sharing/move',
-      {'path': path, 'target_dir': targetDir},
-      'Could not move that entry.',
-    );
+    return _postAction(token, '/api/sharing/move', {
+      'path': path,
+      'target_dir': targetDir,
+    }, 'Could not move that entry.');
   }
 
   /// Permanently deletes [path].
   Future<void> delete({required String token, required String path}) {
-    return _postAction(
-      token,
-      '/api/sharing/delete',
-      {'path': path},
-      'Could not delete that entry.',
-    );
+    return _postAction(token, '/api/sharing/delete', {
+      'path': path,
+    }, 'Could not delete that entry.');
   }
 
   /// Uploads [bytes] as [name] into [path].
@@ -223,10 +211,7 @@ class RemoteSharingClient {
     final response = await _http.post(
       _uri('/api/backup/import'),
       body: contents,
-      headers: {
-        'X-Sharing-Token': token,
-        'Content-Type': 'application/json',
-      },
+      headers: {'X-Sharing-Token': token, 'Content-Type': 'application/json'},
     );
     final body = _decodeBody(response);
     _throwWhenFailed(response, body, 'That backup could not be written.');
@@ -241,10 +226,7 @@ class RemoteSharingClient {
     final response = await _http.post(
       _uri(path),
       body: jsonEncode(payload),
-      headers: {
-        'X-Sharing-Token': token,
-        'Content-Type': 'application/json',
-      },
+      headers: {'X-Sharing-Token': token, 'Content-Type': 'application/json'},
     );
     final body = _decodeBody(response);
     _throwWhenFailed(response, body, fallbackError);
@@ -277,10 +259,7 @@ class RemoteSharingClient {
     }
   }
 
-  static String _errorMessage(
-    Map<String, dynamic> body,
-    String fallbackError,
-  ) {
+  static String _errorMessage(Map<String, dynamic> body, String fallbackError) {
     final message = body['error'] ?? body['message'];
     if (message is String && message.trim().isNotEmpty) return message;
     return fallbackError;

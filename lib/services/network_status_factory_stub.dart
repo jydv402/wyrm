@@ -10,9 +10,6 @@ class _StubNetworkStatusRepository implements NetworkStatusRepository {
   const _StubNetworkStatusRepository();
 
   @override
-  Future<NetworkStatus> loadStatus() async => const NetworkStatus(
-    ipAddress: '127.0.0.1',
-    port: 8081,
-    isRunning: false,
-  );
+  Future<NetworkStatus> loadStatus() async =>
+      const NetworkStatus(ipAddress: '127.0.0.1', port: 8081, isRunning: false);
 }

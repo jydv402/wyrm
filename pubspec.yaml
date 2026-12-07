@@ -73,6 +73,7 @@ flutter:
   assets:
     - assets/icons/
     - assets/web/
+    - assets/remote_web/
     - assets/card_bg/clock/
     - assets/card_bg/task/
 
@@ -80,8 +81,6 @@ flutter:
     - family: GoogleSans
       fonts:
         - asset: assets/fonts/google_sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf
-        - asset: assets/fonts/google_sans/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf
-          style: italic
     - family: BarlowCondensed
       fonts:
         - asset: assets/fonts/barlow_condensed/BarlowCondensed-SemiBold.ttf

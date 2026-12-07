@@ -46,8 +46,7 @@ class BackupTransfer {
   }) : this._(BackupTransferStatus.success, location: name, contents: contents);
 
   /// The person dismissed the picker.
-  const BackupTransfer.cancelled()
-    : this._(BackupTransferStatus.cancelled);
+  const BackupTransfer.cancelled() : this._(BackupTransferStatus.cancelled);
 
   /// The transfer failed for [error].
   const BackupTransfer.failed(String error)

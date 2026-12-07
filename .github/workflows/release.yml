@@ -12,7 +12,7 @@ jobs:
   release:
     name: Build & Publish Release APKs
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -49,6 +49,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Build remote web bundle
+        run: dart run tool/build_remote_web.dart
+
       - name: Build Universal APK
         run: |
           flutter build apk --release --flavor desk
@@ -61,6 +64,11 @@ jobs:
           cp build/app/outputs/flutter-apk/app-desk-arm64-v8a-release.apk release_apks/wyrm_arm64-v8a.apk
           cp build/app/outputs/flutter-apk/app-desk-armeabi-v7a-release.apk release_apks/wyrm_armeabi-v7a.apk
           cp build/app/outputs/flutter-apk/app-desk-x86_64-release.apk release_apks/wyrm_x86_64.apk
+
+      - name: Build Remote APK
+        run: |
+          flutter build apk --release --flavor remote --target lib/main_remote.dart
+          cp build/app/outputs/flutter-apk/app-remote-release.apk release_apks/wyrm_remote_universal.apk
 
       - name: Verify release APKs
         run: |
