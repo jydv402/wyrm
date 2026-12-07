@@ -4,6 +4,7 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   battery_plus
+  file_selector_windows
   flutter_timezone
   url_launcher_windows
 )

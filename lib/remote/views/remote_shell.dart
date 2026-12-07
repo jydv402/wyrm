@@ -6,6 +6,7 @@ import 'package:wyrm/remote/views/remote_calendar_view.dart';
 import 'package:wyrm/remote/views/remote_deck_view.dart';
 import 'package:wyrm/remote/views/remote_habits_view.dart';
 import 'package:wyrm/remote/views/remote_reminders_view.dart';
+import 'package:wyrm/remote/views/remote_sharing_view.dart';
 import 'package:wyrm/remote/views/remote_tasks_view.dart';
 import 'package:wyrm/routing/app_routes.dart';
 import 'package:wyrm/theme/theme.dart';
@@ -37,6 +38,7 @@ class _RemoteShellState extends State<RemoteShell> {
             RemoteHabitsView(),
             RemoteCalendarView(),
             RemoteRemindersView(),
+            RemoteSharingView(),
           ],
         ),
       ),
@@ -63,6 +65,10 @@ class _RemoteShellState extends State<RemoteShell> {
           NavigationDestination(
             icon: Icon(Icons.notifications_active_rounded),
             label: 'Reminders',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.folder_shared_rounded),
+            label: 'Sharing',
           ),
         ],
       ),

@@ -37,6 +37,9 @@ class RemoteConnectionState {
   /// Desk-reported LAN IP address.
   final String? ipAddress;
 
+  /// Latest file-sharing metadata reported by the desk.
+  final RemoteSharingSnapshot sharing;
+
   /// Latest ping round-trip time in milliseconds.
   final int? latencyMs;
 
@@ -59,6 +62,7 @@ class RemoteConnectionState {
     this.error,
     this.hasSnapshot = false,
     this.snapshotsReceived = 0,
+    this.sharing = RemoteSharingSnapshot.empty,
   });
 
   /// Whether the socket is open and the desk state is hydrated.
@@ -76,6 +80,7 @@ class RemoteConnectionState {
     bool clearLatency = false,
     bool? hasSnapshot,
     int? snapshotsReceived,
+    RemoteSharingSnapshot? sharing,
   }) {
     return RemoteConnectionState(
       status: status ?? this.status,
@@ -86,6 +91,7 @@ class RemoteConnectionState {
       error: clearError ? null : (error ?? this.error),
       hasSnapshot: hasSnapshot ?? this.hasSnapshot,
       snapshotsReceived: snapshotsReceived ?? this.snapshotsReceived,
+      sharing: sharing ?? this.sharing,
     );
   }
 }
@@ -189,6 +195,7 @@ class RemoteConnectionNotifier extends Notifier<RemoteConnectionState> {
       hasSnapshot: true,
       serverUrl: store.serverUrl,
       ipAddress: store.ipAddress,
+      sharing: store.sharing,
       snapshotsReceived: state.snapshotsReceived + 1,
       clearError: true,
     );

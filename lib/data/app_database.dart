@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:wyrm/core/backup/backup_format.dart';
 import 'package:wyrm/data/backup_file_service.dart';
 
 /// Persistence engine for the single unified JSON database.
@@ -17,15 +18,7 @@ class AppDatabase {
 
   /// Section keys that mark a JSON object as a real database payload. Each key
   /// maps 1:1 to a feature-owned section.
-  static const Set<String> knownSectionKeys = {
-    'layout',
-    'settings',
-    'tasks',
-    'habits',
-    'calendar',
-    'reminders',
-    'display',
-  };
+  static const Set<String> knownSectionKeys = BackupFormat.knownSectionKeys;
 
   static const JsonEncoder _encoder = JsonEncoder.withIndent('  ');
 
@@ -125,7 +118,8 @@ class AppDatabase {
 
   /// Whether [rawJson] is a JSON object carrying at least one known section
   /// key, so an unrelated JSON file is rejected before it can replace the DB.
-  static bool isBackupJson(String rawJson) => _decodeBackup(rawJson) != null;
+  static bool isBackupJson(String rawJson) =>
+      BackupFormat.isBackupJson(rawJson);
 
   /// Replaces the database with a validated backup; false for anything else.
   static Future<bool> importDatabaseJson(String rawJson) async {
@@ -136,18 +130,8 @@ class AppDatabase {
     return true;
   }
 
-  static Map<String, dynamic>? _decodeBackup(String rawJson) {
-    try {
-      final decoded = jsonDecode(rawJson);
-      if (decoded is Map<String, dynamic> &&
-          decoded.keys.any(knownSectionKeys.contains)) {
-        return decoded;
-      }
-    } catch (_) {
-      // Not JSON: not a backup.
-    }
-    return null;
-  }
+  static Map<String, dynamic>? _decodeBackup(String rawJson) =>
+      BackupFormat.decode(rawJson);
 
   // ===========================================================================
   // BACKUP FILE TRANSFER - save/open through the platform's own picker

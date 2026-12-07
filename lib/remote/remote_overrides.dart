@@ -19,11 +19,13 @@ import 'package:wyrm/data/repositories/task_repository.dart';
 import 'package:wyrm/remote/remote_connection.dart';
 import 'package:wyrm/services/notifications/notification_gateway.dart';
 import 'package:wyrm/services/ports/alarm_audio_gateway.dart';
+import 'package:wyrm/services/ports/backup_service.dart';
 import 'package:wyrm/services/ports/connection_modal_presenter.dart';
 import 'package:wyrm/services/ports/network_status_repository.dart';
 import 'package:wyrm/services/ports/sharing_access.dart';
 import 'package:wyrm/services/ports/update_checker.dart';
 import 'package:wyrm/services/remote/remote_alarm_audio_gateway.dart';
+import 'package:wyrm/services/remote/remote_backup_service.dart';
 import 'package:wyrm/services/remote/remote_connection_modal_presenter.dart';
 import 'package:wyrm/services/remote/remote_network_status_repository.dart';
 import 'package:wyrm/services/remote/remote_notification_gateway.dart';
@@ -67,5 +69,6 @@ List<Override> remoteOverrides(RemoteDeskStore store) {
     }),
     sharingAccessActionsProvider.overrideWith(RemoteSharingAccessActions.new),
     updateCheckerEngineProvider.overrideWithValue(RemoteUpdateChecker()),
+    backupServiceProvider.overrideWith(RemoteBackupService.new),
   ];
 }

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wyrm/features/sharing/sharing_models.dart';
-import 'package:wyrm/features/sharing/sharing_path.dart';
+import 'package:wyrm/features/sharing/sharing_entry.dart';
 import 'package:wyrm/theme/theme.dart';
 import 'package:wyrm/widgets/dusk_glass_button.dart';
 import 'package:wyrm/widgets/dusk_glass_panel.dart';
@@ -47,10 +46,7 @@ class SharingMoveDialog extends StatelessWidget {
     final destinations = <(String label, String relativePath)>[
       if (currentRelativePath.isNotEmpty) ('Shared Root (/)', ''),
       if (currentRelativePath.contains('/'))
-        (
-          'Parent Folder (..)',
-          SharingPath.parentRelativePath(currentRelativePath),
-        ),
+        ('Parent Folder (..)', _parentRelativePath(currentRelativePath)),
       for (final entry in entries)
         if (entry.isDirectory && entry.relativePath != sourceRelativePath)
           (entry.name, entry.relativePath),
@@ -159,5 +155,10 @@ class SharingMoveDialog extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  static String _parentRelativePath(String relativePath) {
+    final index = relativePath.lastIndexOf('/');
+    return index <= 0 ? '' : relativePath.substring(0, index);
   }
 }

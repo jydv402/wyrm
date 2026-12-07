@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wyrm/features/sharing/sharing_entry.dart';
 import 'package:wyrm/features/sharing/sharing_mime.dart';
-import 'package:wyrm/features/sharing/sharing_models.dart';
 import 'package:wyrm/theme/theme.dart';
 
-/// Actions available on a file or folder row in [SharingBrowserBody].
+/// Actions available on a file or folder row in [SharingFileTile].
 enum SharingEntryAction { open, shareQr, rename, move, delete }
 
 /// Single file or directory row inside the tablet sharing browser.
@@ -17,12 +17,22 @@ class SharingFileTile extends StatelessWidget {
   /// Invoked when an item from the trailing action menu is selected.
   final ValueChanged<SharingEntryAction> onAction;
 
+  /// Actions the trailing menu offers.
+  final Set<SharingEntryAction> actions;
+
   /// Creates a [SharingFileTile].
   const SharingFileTile({
     super.key,
     required this.entry,
     required this.onTap,
     required this.onAction,
+    this.actions = const {
+      SharingEntryAction.open,
+      SharingEntryAction.shareQr,
+      SharingEntryAction.rename,
+      SharingEntryAction.move,
+      SharingEntryAction.delete,
+    },
   });
 
   @override
@@ -96,14 +106,16 @@ class SharingFileTile extends StatelessWidget {
                   color: AppColors.textSecondary,
                 ),
                 itemBuilder: (context) => <PopupMenuEntry<SharingEntryAction>>[
-                  PopupMenuItem<SharingEntryAction>(
-                    value: SharingEntryAction.open,
-                    child: Text(
-                      isDirectory ? 'Open folder' : 'Open',
-                      style: const TextStyle(color: AppColors.textPrimary),
+                  if (actions.contains(SharingEntryAction.open))
+                    PopupMenuItem<SharingEntryAction>(
+                      value: SharingEntryAction.open,
+                      child: Text(
+                        isDirectory ? 'Open folder' : 'Open',
+                        style: const TextStyle(color: AppColors.textPrimary),
+                      ),
                     ),
-                  ),
-                  if (!isDirectory)
+                  if (!isDirectory &&
+                      actions.contains(SharingEntryAction.shareQr))
                     const PopupMenuItem<SharingEntryAction>(
                       value: SharingEntryAction.shareQr,
                       child: Text(
@@ -111,27 +123,30 @@ class SharingFileTile extends StatelessWidget {
                         style: TextStyle(color: AppColors.cobaltAccent),
                       ),
                     ),
-                  const PopupMenuItem<SharingEntryAction>(
-                    value: SharingEntryAction.rename,
-                    child: Text(
-                      'Rename',
-                      style: TextStyle(color: AppColors.textPrimary),
+                  if (actions.contains(SharingEntryAction.rename))
+                    const PopupMenuItem<SharingEntryAction>(
+                      value: SharingEntryAction.rename,
+                      child: Text(
+                        'Rename',
+                        style: TextStyle(color: AppColors.textPrimary),
+                      ),
                     ),
-                  ),
-                  const PopupMenuItem<SharingEntryAction>(
-                    value: SharingEntryAction.move,
-                    child: Text(
-                      'Move',
-                      style: TextStyle(color: AppColors.textPrimary),
+                  if (actions.contains(SharingEntryAction.move))
+                    const PopupMenuItem<SharingEntryAction>(
+                      value: SharingEntryAction.move,
+                      child: Text(
+                        'Move',
+                        style: TextStyle(color: AppColors.textPrimary),
+                      ),
                     ),
-                  ),
-                  const PopupMenuItem<SharingEntryAction>(
-                    value: SharingEntryAction.delete,
-                    child: Text(
-                      'Delete',
-                      style: TextStyle(color: AppColors.accentRed),
+                  if (actions.contains(SharingEntryAction.delete))
+                    const PopupMenuItem<SharingEntryAction>(
+                      value: SharingEntryAction.delete,
+                      child: Text(
+                        'Delete',
+                        style: TextStyle(color: AppColors.accentRed),
+                      ),
                     ),
-                  ),
                 ],
               ),
             ],
