@@ -101,8 +101,7 @@ class DataBackupSection extends ConsumerWidget {
   Future<void> _handleImport(BuildContext context, WidgetRef ref) async {
     final service = ref.read(backupServiceProvider);
     final picked = await service.pickBackupToImport();
-    if (!context.mounted ||
-        picked.status == BackupTransferStatus.cancelled) {
+    if (!context.mounted || picked.status == BackupTransferStatus.cancelled) {
       return;
     }
     if (!_validateBackupFile(context, service, picked)) return;

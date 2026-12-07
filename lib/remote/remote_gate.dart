@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wyrm/data/remote/remote_transport.dart';
 import 'package:wyrm/remote/remote_connection.dart';
+import 'package:wyrm/remote/views/remote_shell.dart';
 import 'package:wyrm/theme/theme.dart';
 
 /// Blocks the remote UI until a desk snapshot has arrived, and collects the
@@ -35,7 +36,7 @@ class _RemoteGateState extends ConsumerState<RemoteGate> {
 
     final connection = ref.watch(remoteConnectionProvider);
     if (connection.isReady) {
-      return _ConnectedView(connection: connection);
+      return const RemoteShell();
     }
     return _ConnectView(
       connection: connection,
@@ -161,62 +162,6 @@ class _ConnectView extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ConnectedView extends ConsumerWidget {
-  const _ConnectedView({required this.connection});
-
-  final RemoteConnectionState connection;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final address =
-        connection.serverUrl ?? connection.endpoint?.toString() ?? 'your desk';
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.check_circle_rounded,
-                size: 48,
-                color: AppColors.tealFill,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Connected',
-                style: Theme.of(context).textTheme.headlineSmall
-                    ?.copyWith(color: AppColors.textPrimary),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                address,
-                style: const TextStyle(color: AppColors.textSecondary),
-              ),
-              if (connection.latencyMs != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  '${connection.latencyMs} ms',
-                  style: const TextStyle(
-                    color: AppColors.textMuted,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-              const SizedBox(height: 24),
-              OutlinedButton(
-                onPressed: () =>
-                    ref.read(remoteConnectionProvider.notifier).disconnect(),
-                child: const Text('Disconnect'),
-              ),
-            ],
           ),
         ),
       ),
