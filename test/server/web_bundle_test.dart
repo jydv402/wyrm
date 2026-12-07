@@ -94,6 +94,36 @@ void main() {
     expect(response.headers['cache-control'], contains('no-cache'));
   });
 
+  test('every bundled remote_web file is declared in pubspec assets', () {
+    final declared = File('pubspec.yaml')
+        .readAsLinesSync()
+        .map((line) => line.trim())
+        .where((line) => line.startsWith('- assets/remote_web/'))
+        .map((line) => line.substring(2))
+        .toSet();
+
+    final undeclared = <String>[];
+    for (final entity in Directory(
+      'assets/remote_web',
+    ).listSync(recursive: true)) {
+      if (entity is! File) continue;
+      final normalized = entity.path.replaceAll(r'\', '/');
+      final relative = normalized.substring(
+        normalized.indexOf('assets/remote_web/'),
+      );
+      final parent = relative.substring(0, relative.lastIndexOf('/') + 1);
+      if (!declared.contains(parent)) undeclared.add(relative);
+    }
+
+    expect(
+      undeclared,
+      isEmpty,
+      reason:
+          'Run `dart run tool/build_remote_web.dart` to refresh pubspec.yaml. '
+          'Flutter does not recurse into directory asset entries.',
+    );
+  });
+
   test('GET /legacy/ still serves the frozen Vue client', () async {
     final response = await http.get(
       Uri.parse('http://127.0.0.1:${server.port}/legacy/'),
